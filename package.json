@@ -13,8 +13,8 @@
 		"format": "prettier --write ."
 	},
 	"dependencies": {
-		"@ewanc26/og": "^0.1.10",
-		"@lucide/svelte": "^1.93.0",
+		"@ewanc26/og": "^0.1.9",
+		"@lucide/svelte": "^1.74.0",
 		"gray-matter": "^4.0.3",
 		"qrcode-generator": "^2.0.4",
 		"rehype-slug": "^6.0.0",
