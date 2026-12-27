@@ -20,6 +20,8 @@
 		<Github size={12} /> Source
 	</a>
 	<span class="sep" aria-hidden="true">|</span>
+	<a href="/disclosure">Disclosure</a>
+	<span class="sep" aria-hidden="true">|</span>
 	<span class="footer-text">Published with Sequoia</span>
 	<span class="sep" aria-hidden="true">|</span>
 	<a href="https://ko-fi.com/ewancroft" target="_blank" rel="noopener">Ko-fi</a>
