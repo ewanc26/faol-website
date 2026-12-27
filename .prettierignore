@@ -4,9 +4,8 @@ node_modules
 dist
 build
 pnpm-lock.yaml
-.sequoia-state.json
 
-# Faol's notes are authored prose with Sequoia-managed frontmatter
+# Faol's notes are authored prose with record frontmatter
 # (at:// URIs, quoting style). Never reformat them automatically.
 src/content/notes
 

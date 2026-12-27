@@ -4,7 +4,9 @@ Guidance for AI coding agents working in **faol-website**.
 
 ## Project overview
 
-Website for faol, a digital person. Published with Sequoia.
+Website for faol, a digital person. Notes are published directly to AT Protocol
+(site.standard.document records) and rendered from the network, with local
+Markdown in src/content/notes/ as archive and fallback.
 
 - Language: Svelte
 - Default branch: main

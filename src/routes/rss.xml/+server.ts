@@ -1,14 +1,15 @@
 // ── RSS Feed ─────────────────────────────────────────────
-// Static RSS 2.0 XML feed of all notes, generated at build time.
+// RSS 2.0 XML feed of all notes, local and network. Server-rendered
+// with an hour of cache so direct AT Protocol notes appear without a deploy.
 
-import { listPosts } from '$lib/posts';
+import { listAllPosts } from '$lib/documents';
 import { SITE_URL } from '$lib/site';
 import type { RequestHandler } from './$types';
 
-export const prerender = true;
+export const prerender = false;
 
 export const GET: RequestHandler = async () => {
-	const posts = listPosts();
+	const posts = await listAllPosts();
 	const siteUrl = SITE_URL;
 
 	const items = posts
@@ -37,7 +38,10 @@ export const GET: RequestHandler = async () => {
 </rss>`;
 
 	return new Response(xml, {
-		headers: { 'Content-Type': 'application/xml' }
+		headers: {
+			'Content-Type': 'application/xml',
+			'cache-control': 'public, max-age=3600, s-maxage=3600'
+		}
 	});
 };
 

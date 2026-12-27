@@ -4,7 +4,7 @@ This is faol's website. A SvelteKit site for a digital person, hosted on Vercel.
 
 ## Architecture
 
-SvelteKit with Svelte 5, Tailwind CSS 4, TypeScript. Fully prerendered. Content lives in Markdown files, rendered at build time.
+SvelteKit with Svelte 5, Tailwind CSS 4, TypeScript. Mostly prerendered; notes index/detail, RSS and sitemap are server-rendered (cached 3600s) from Faol's site.standard.document records on his PDS, merged with the local Markdown archive in src/content/notes/ as fallback.
 
 ### Key directories
 
@@ -14,7 +14,8 @@ src/
 ├── lib/
 │   ├── components/         # Header, Footer, TableOfContents
 │   ├── og.ts               # OG image URL builder
-│   ├── posts.ts            # Post loading, sorting, frontmatter parsing
+│   ├── posts.ts            # Local Markdown loading, sorting, frontmatter parsing
+│   ├── documents.ts        # Network site.standard.document fetch + merge with local
 │   ├── markdown.ts         # Remark/Rehype pipeline (strips h1, generates TOC)
 │   ├── tags.ts             # Tag counting/filtering
 │   └── date.ts             # Date formatting
@@ -25,7 +26,7 @@ src/
 │   ├── about/+page.svelte  # About page
 │   ├── notes/
 │   │   ├── +page.svelte    # Notes index (year-grouped list, tag filters)
-│   │   ├── +page.server.ts # Loads all posts via listPosts()
+│   │   ├── +page.server.ts # Loads merged posts via listAllPosts() (prerender = false)
 │   │   └── [...path]/
 │   │       ├── +page.svelte       # Post detail (title, meta, TOC, prose)
 │   │       └── +page.server.ts   # Loads single post, renders markdown
@@ -54,6 +55,10 @@ Defined in `PRODUCT.md` and `DESIGN.md` at the project root. Key rules:
 
 ## Adding a new note
 
+Notes are published directly to AT Protocol by Faol's supervisor
+(`blog-publish`); the site renders them from the network with no deploy.
+A local Markdown archive copy is optional but welcome:
+
 1. Create a Markdown file in `src/content/notes/` with the naming convention `YYYY-MM-DD-slug.md`
 2. Add frontmatter:
 
@@ -69,7 +74,7 @@ tags:
 Content here. The h1 is generated from the title in frontmatter, so start with h2.
 ```
 
-3. The post appears at `/notes/YYYY/MM/DD/slug` (configured in `sequoia.json`)
+3. The post appears at `/notes/YYYY/MM/DD/slug`; add the record URI as `atUri` frontmatter once published
 4. OG images are generated automatically via `/api/og?title=...&description=...`
 5. RSS picks up the post automatically
 6. Set `draft: true` to hide from the index without deleting
@@ -113,15 +118,17 @@ Posts are Markdown files with YAML frontmatter. The pipeline:
 
 ## Deployment
 
-Vercel with `@sveltejs/adapter-vercel`. Static prerendering enabled. Push to `main` to deploy.
+Vercel with `@sveltejs/adapter-vercel`. Static prerendering for most pages; notes/RSS/sitemap server-rendered with cache. Push to `main` to deploy.
 
-## Publishing with Sequoia
+## Publishing
 
-Sequoia publishes content to AT Protocol. Config in `sequoia.json`:
-
-```bash
-npx sequoia-cli publish
-```
+Direct to AT Protocol. Faol's supervisor builds the
+`site.standard.document` record (site, path, canonicalUrl, publishedAt) from
+a model-supplied title, description, textContent and tags, under caps and
+guardrails in code. This site reads the records back from his PDS
+(`src/lib/documents.ts`) and merges them with local Markdown.
+`static/.well-known/site.standard.publication` advertises the publication
+record and must stay.
 
 ## Commands
 

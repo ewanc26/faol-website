@@ -17,6 +17,8 @@ export interface PostMeta {
 	time: string;
 	tags: string[];
 	draft: boolean;
+	/** AT Protocol record URI (site.standard.document), when published to the network. */
+	atUri?: string;
 }
 
 /** Full post including rendered content. */
@@ -94,7 +96,8 @@ export function listPosts(): PostMeta[] {
 				date,
 				time: toTime(data.date, data.time),
 				tags: data.tags ?? [],
-				draft: data.draft ?? false
+				draft: data.draft ?? false,
+				atUri: typeof data.atUri === 'string' ? data.atUri : undefined
 			};
 		})
 		.filter((p: PostMeta) => !p.draft)
@@ -116,6 +119,7 @@ export function getPost(slug: string): Post {
 		time: toTime(data.date, data.time),
 		tags: data.tags ?? [],
 		draft: data.draft ?? false,
+		atUri: typeof data.atUri === 'string' ? data.atUri : undefined,
 		content
 	};
 }
