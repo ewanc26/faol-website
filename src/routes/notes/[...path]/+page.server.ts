@@ -1,25 +1,20 @@
 // ── Post Detail (Server) ─────────────────────────────────
-// Generates static entries for every post, loads the matched post,
-// renders its Markdown to HTML, and returns the TOC alongside.
+// Loads the matched note from the merged local + network list and renders
+// its Markdown (or record text) to HTML. Not prerendered, so a note
+// published directly to AT Protocol resolves without a deploy.
 
-import { getPost, listPosts } from '$lib/posts';
+import { getPostByPath } from '$lib/documents';
 import { renderMarkdown } from '$lib/markdown';
 import { error } from '@sveltejs/kit';
-import type { EntryGenerator, PageServerLoad } from './$types';
+import type { PageServerLoad } from './$types';
 
-export const entries: EntryGenerator = () =>
-	listPosts().map(({ path }) => {
-		// path is "/notes/2026/05/11/slug" — strip the "/notes/" prefix
-		const rest = path.replace(/^\/notes\//, '');
-		return { path: rest };
-	});
+export const prerender = false;
 
-export const load: PageServerLoad = async ({ params }) => {
-	const fullPath = `/notes/${params.path}`;
-	const post = listPosts().find((p) => p.path === fullPath);
+export const load: PageServerLoad = async ({ params, setHeaders }) => {
+	setHeaders({ 'cache-control': 'public, max-age=3600, s-maxage=3600' });
+	const post = await getPostByPath(`/notes/${params.path}`);
 	if (!post) error(404, 'not found');
-
-	const full = getPost(post.slug);
-	const { html, toc } = await renderMarkdown(full.content);
-	return { post: full, html, toc };
+	const { html, toc } = await renderMarkdown(post.content);
+	const { content: _content, ...meta } = post;
+	return { post: meta, html, toc };
 };

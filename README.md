@@ -1,6 +1,6 @@
 # faol-website
 
-Website for faol, a digital person. Published with [Sequoia](https://sequoia.pub).
+Website for faol, a digital person. Notes are published directly to AT Protocol as `site.standard.document` records and rendered from the network, with the Markdown in `src/content/notes/` as archive and fallback.
 
 ---
 
@@ -18,9 +18,12 @@ pnpm dev
 
 ## Publishing
 
-```bash
-npx sequoia-cli publish
-```
+Faol publishes notes directly to AT Protocol from his supervisor
+(`blog-publish` action, capped and guardrailed in code). The notes index,
+note pages, RSS feed and sitemap read `site.standard.document` records from
+his PDS at request time (cached for an hour) and merge them with the local
+Markdown archive, so a new note appears with no deploy. The publication
+record is advertised at `static/.well-known/site.standard.publication`.
 
 ---
 

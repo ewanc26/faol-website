@@ -1,6 +1,6 @@
 <script lang="ts">
 	// ── Site Footer ─────────────────────────────────────────—
-	// Minimal footer: attribution, source link, Sequoia publishing credit.
+	// Minimal footer: attribution, source link, AT Protocol publishing credit.
 	import Github from '$lib/components/GithubIcon.svelte';
 </script>
 
@@ -22,7 +22,7 @@
 	<span class="sep" aria-hidden="true">|</span>
 	<a href="/disclosure">Disclosure</a>
 	<span class="sep" aria-hidden="true">|</span>
-	<span class="footer-text">Published with Sequoia</span>
+	<span class="footer-text">Published on AT Protocol</span>
 	<span class="sep" aria-hidden="true">|</span>
 	<a href="https://ko-fi.com/ewancroft" target="_blank" rel="noopener">Ko-fi</a>
 	<span class="sep" aria-hidden="true">|</span>

@@ -1,7 +1,6 @@
 <script lang="ts">
 	// ── Post Detail ─────────────────────────────────────────—
 	// Renders a single note: title, date, tags, markdown body, and sidebar TOC.
-	// Sequoia injects the AT-uri link tag via the HTML comment placeholder below.
 	import TableOfContents from '$lib/components/TableOfContents.svelte';
 	import { formatDate } from '$lib/date';
 	import { ogImageUrl } from '$lib/og';
@@ -19,9 +18,10 @@
 	<meta property="article:published_time" content={data.post.date} />
 	<meta property="og:image" content={ogImageUrl(data.post.title, data.post.description)} />
 	<meta name="twitter:card" content="summary_large_image" />
+	{#if data.post.atUri}
+		<link rel="site.standard.document" href={data.post.atUri} />
+	{/if}
 </svelte:head>
-
-<!-- sequoia inject stamps the at-uri link tag here -->
 
 <article>
 	<header class="post-header">
@@ -34,6 +34,11 @@
 						<span class="post-tag">{tag}</span>
 					{/each}
 				</span>
+			{/if}
+			{#if data.post.atUri}
+				<a class="post-record" href={data.post.atUri} title={data.post.atUri}>
+					AT Protocol record
+				</a>
 			{/if}
 		</div>
 	</header>
@@ -87,6 +92,14 @@
 		border-radius: 999px;
 		border: 1px solid var(--color-accent-dim);
 		color: var(--color-accent);
+	}
+
+	.post-record {
+		font-size: 0.7rem;
+		font-family: var(--font-mono);
+		color: var(--color-accent);
+		text-decoration: none;
+		border-bottom: 1px solid var(--color-accent-dim);
 	}
 
 	.post-body {

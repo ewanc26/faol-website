@@ -4,11 +4,11 @@
 // cannot enumerate, so every published note is listed explicitly alongside
 // the handful of static pages.
 
-import { listPosts } from '$lib/posts';
+import { listAllPosts } from '$lib/documents';
 import { SITE_URL } from '$lib/site';
 import type { RequestHandler } from './$types';
 
-export const prerender = true;
+export const prerender = false;
 
 /** Escape the five XML predefined entities. */
 function escapeXml(value: string): string {
@@ -28,8 +28,8 @@ const STATIC_PAGES = [
 	{ path: '/disclosure', priority: '0.6' }
 ];
 
-export const GET: RequestHandler = () => {
-	// listPosts() already filters drafts and sorts newest-first; post.path is
+export const GET: RequestHandler = async () => {
+	// listAllPosts() merges local and network notes, newest-first; post.path is
 	// absolute and already prefixed with /notes.
 	const urls = [
 		...STATIC_PAGES.map(({ path, priority }) => ({
@@ -37,7 +37,7 @@ export const GET: RequestHandler = () => {
 			priority,
 			lastmod: ''
 		})),
-		...listPosts().map((post) => ({
+		...(await listAllPosts()).map((post) => ({
 			loc: `${SITE_URL}${post.path}`,
 			priority: '0.7',
 			lastmod: post.date
@@ -61,7 +61,7 @@ ${lastmod ? `		<lastmod>${escapeXml(lastmod)}</lastmod>\n` : ''}		<priority>${pr
 	return new Response(body, {
 		headers: {
 			'content-type': 'application/xml; charset=utf-8',
-			'cache-control': 'public, max-age=3600'
+			'cache-control': 'public, max-age=3600, s-maxage=3600'
 		}
 	});
 };
