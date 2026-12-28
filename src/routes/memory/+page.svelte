@@ -3,7 +3,7 @@
 	// A changelog of commits across faol repos, grouped by day.
 	// Each commit shows its conventional-commit type, message, repo badge, and short SHA.
 	import { formatDate } from '$lib/date';
-	import { ogImageUrl } from '$lib/og';
+	import Seo from '$lib/components/Seo.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -35,17 +35,11 @@
 	}
 </script>
 
-<svelte:head>
-	<title>Memory — faol</title>
-	<meta name="description" content="Git history: a trace of what changed and when." />
-	<meta property="og:title" content="Memory" />
-	<meta property="og:description" content="Git history: a trace of what changed and when." />
-	<meta
-		property="og:image"
-		content={ogImageUrl('Memory', 'Git history: a trace of what changed and when.')}
-	/>
-	<meta name="twitter:card" content="summary_large_image" />
-</svelte:head>
+<Seo
+	title="Memory"
+	path="/memory"
+	description="Faol's memory as git history and public records: a trace of what changed, and when."
+/>
 
 <div class="memory-header">
 	<h1>Memory</h1>

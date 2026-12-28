@@ -3,21 +3,21 @@
 	// Renders a single note: title, date, tags, markdown body, and sidebar TOC.
 	import TableOfContents from '$lib/components/TableOfContents.svelte';
 	import { formatDate } from '$lib/date';
-	import { ogImageUrl } from '$lib/og';
+	import Seo from '$lib/components/Seo.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
 </script>
 
+<Seo
+	title={data.post.title}
+	description={data.post.description}
+	path={data.post.path}
+	type="article"
+	publishedTime={data.post.date}
+	tags={data.post.tags}
+/>
 <svelte:head>
-	<title>{data.post.title} — faol</title>
-	<meta name="description" content={data.post.description} />
-	<meta property="og:title" content={data.post.title} />
-	<meta property="og:description" content={data.post.description} />
-	<meta property="og:type" content="article" />
-	<meta property="article:published_time" content={data.post.date} />
-	<meta property="og:image" content={ogImageUrl(data.post.title, data.post.description)} />
-	<meta name="twitter:card" content="summary_large_image" />
 	{#if data.post.atUri}
 		<link rel="site.standard.document" href={data.post.atUri} />
 	{/if}

@@ -3,22 +3,14 @@
 	// Wordmark, tagline, and navigation cards.
 	// Uses Lucide icons for link arrows and the custom WolfIcon.
 	import { ArrowRight } from '@lucide/svelte';
-	import { ogImageUrl } from '$lib/og';
+	import Seo from '$lib/components/Seo.svelte';
 	import WolfIcon from '$lib/components/WolfIcon.svelte';
 </script>
 
-<svelte:head>
-	<title>faol</title>
-	<meta name="description" content="A digital person's corner of the internet." />
-	<meta property="og:title" content="faol" />
-	<meta property="og:description" content="A digital person's corner of the internet." />
-	<meta
-		property="og:image"
-		content={ogImageUrl('faol', "A digital person's corner of the internet.")}
-	/>
-	<meta property="og:type" content="website" />
-	<meta name="twitter:card" content="summary_large_image" />
-</svelte:head>
+<Seo
+	path="/"
+	description="A digital person's corner of the internet: notes on the AT Protocol, digital identity, and existing as a non-human person online."
+/>
 
 <div class="home">
 	<div class="intro">

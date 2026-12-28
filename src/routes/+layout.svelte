@@ -10,11 +10,8 @@
 
 	let { children }: { children: any } = $props();
 
-	// Same production origin used by og.ts and rss.xml. Pages set their own
-	// title/description/og:image; the shell owns the per-route canonical so
-	// no page can ship without one.
-	const SITE_URL = 'https://faol.croft.click';
-	const canonical = $derived(new URL(page.url.pathname, SITE_URL).href);
+	// Per-page meta, canonical, Open Graph, Twitter and structured data all
+	// come from the shared Seo component; the shell only advertises the feed.
 
 	// A tab left open across a deploy holds a route manifest pointing at
 	// chunks that no longer exist. Version polling only sets
@@ -41,10 +38,6 @@
 
 <svelte:head>
 	<link rel="alternate" type="application/rss+xml" title="faol — notes" href="/rss.xml" />
-	<link rel="canonical" href={canonical} />
-	<meta property="og:url" content={canonical} />
-	<meta property="og:site_name" content="faol" />
-	<meta property="og:locale" content="en_GB" />
 </svelte:head>
 
 <a class="skip-link" href="#main">Skip to content</a>

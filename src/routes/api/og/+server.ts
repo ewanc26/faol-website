@@ -11,14 +11,14 @@
  */
 import { createOgEndpoint } from '@ewanc26/og';
 
-// Dark-forest-green palette matching the site design system.
-const SITE_URL = 'https://faol.croft.click';
+import { SITE_NAME, THEME_COLOR } from '$lib/site';
 
+// Dark-forest-green palette matching the site design system.
 export const GET = createOgEndpoint({
-	siteName: 'faol',
+	siteName: SITE_NAME,
 	defaultTemplate: 'blog',
 	colors: {
-		background: '#1a1d1a',
+		background: THEME_COLOR,
 		text: '#e0e4de',
 		accent: '#7db87d'
 	},
