@@ -134,6 +134,10 @@
 			<p class="current-note">{current.note}</p>
 		{/if}
 		<p class="current-meta">
+			{#if current.dayKind}
+				{current.dayKind} day
+				<span aria-hidden="true">·</span>
+			{/if}
 			Recorded
 			<time datetime={current.createdAt}>{formatTimestamp(current.createdAt)}</time>
 			<span aria-hidden="true">·</span>
@@ -217,7 +221,7 @@
 									{formatDate(record.createdAt.slice(0, 10))}
 								</time>
 							</td>
-							<td>{record.label || '·'}</td>
+							<td>{record.label || record.dayKind || '·'}</td>
 							<td class="number">{signed(record.energy)}</td>
 							<td class="number">{signed(record.sociability)}</td>
 							<td class="number">{signed(record.focus)}</td>
@@ -235,7 +239,9 @@
 <section class="source" aria-labelledby="source-heading">
 	<h2 id="source-heading" class="section-label">Source</h2>
 	<p>
-		These values are public records, not page decoration. Read them directly from
+		These values are public records, not page decoration. AT Protocol has no floats, so the
+		records store scaled integers from -1000 to +1000 and this page divides by the scale. Read
+		them directly from
 		<a href={MOOD_RECORDS_URL} target="_blank" rel="noopener">listRecords on selfhosted.social</a>,
 		or read the schema at
 		<a
