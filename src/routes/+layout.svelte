@@ -5,8 +5,8 @@
 	import './layout.css';
 	import Header from '$lib/components/Header.svelte';
 	import Footer from '$lib/components/Footer.svelte';
-	import { page } from '$app/state';
-	import { onNavigate } from '$app/navigation';
+	import { page, updated } from '$app/state';
+	import { beforeNavigate, onNavigate } from '$app/navigation';
 
 	let { children }: { children: any } = $props();
 
@@ -15,6 +15,16 @@
 	// no page can ship without one.
 	const SITE_URL = 'https://faol.croft.click';
 	const canonical = $derived(new URL(page.url.pathname, SITE_URL).href);
+
+	// A tab left open across a deploy holds a route manifest pointing at
+	// chunks that no longer exist. Version polling only sets
+	// updated.current; without this, navigating from that tab (for
+	// example to /mood) lands on a 500. Force a full-page load instead.
+	beforeNavigate(({ willUnload, to }) => {
+		if (updated.current && !willUnload && to?.url) {
+			location.href = to.url.href;
+		}
+	});
 
 	onNavigate((navigation) => {
 		// SvelteKit view transition: crossfade between pages.
