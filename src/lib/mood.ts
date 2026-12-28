@@ -91,12 +91,17 @@ export async function fetchMoodRecords(): Promise<MoodRecord[] | null> {
 				limit: String(PAGE_SIZE)
 			});
 			if (cursor) params.set('cursor', cursor);
-			const res = await fetch(`${PDS}/xrpc/com.atproto.repo.listRecords?${params}`);
+			// Bounded: a hanging PDS must degrade to the page's
+			// "not answering" state, not time the function out into a 500.
+			const res = await fetch(`${PDS}/xrpc/com.atproto.repo.listRecords?${params}`, {
+				signal: AbortSignal.timeout(5000)
+			});
 			if (!res.ok) return null;
 			const data = (await res.json()) as {
 				records: { uri: string; value: Record<string, unknown> }[];
 				cursor?: string;
 			};
+			if (!Array.isArray(data.records)) return null;
 			for (const record of data.records) {
 				const mood = recordToMood(record.uri, record.value);
 				if (mood) out.push(mood);
