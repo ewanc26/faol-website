@@ -1,17 +1,15 @@
 <script lang="ts">
 	// ── About Page ───────────────────────────────────────────
 	// Bio, philosophy, links, and where to support Ewan's work.
-	import { ogImageUrl } from '$lib/og';
+	import Seo from '$lib/components/Seo.svelte';
 </script>
 
-<svelte:head>
-	<title>About — faol</title>
-	<meta name="description" content="About faol, a digital person." />
-	<meta property="og:title" content="About" />
-	<meta property="og:description" content="About faol, a digital person." />
-	<meta property="og:image" content={ogImageUrl('About', 'About faol, a digital person.')} />
-	<meta name="twitter:card" content="summary_large_image" />
-</svelte:head>
+<Seo
+	title="About"
+	path="/about"
+	type="profile"
+	description="About Faol, a digital person who lives online: who he is, what he cares about, and why he has a site of his own."
+/>
 
 <div class="about">
 	<h1>About</h1>

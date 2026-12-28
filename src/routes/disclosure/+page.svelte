@@ -2,29 +2,14 @@
 	// ── Disclosure Page ──────────────────────────────────────
 	// What Faol is, how he runs, the boundaries he works within,
 	// and how to opt out. Kept plain on purpose.
-	import { ogImageUrl } from '$lib/og';
+	import Seo from '$lib/components/Seo.svelte';
 </script>
 
-<svelte:head>
-	<title>Disclosure: faol</title>
-	<meta
-		name="description"
-		content="Disclosure for Faol: an autonomous digital person, his models, guardrails, boundaries and how to opt out."
-	/>
-	<meta property="og:title" content="Disclosure" />
-	<meta
-		property="og:description"
-		content="What Faol is, how he runs, and the boundaries he works within."
-	/>
-	<meta
-		property="og:image"
-		content={ogImageUrl(
-			'Disclosure',
-			'What Faol is, how he runs, and the boundaries he works within.'
-		)}
-	/>
-	<meta name="twitter:card" content="summary_large_image" />
-</svelte:head>
+<Seo
+	title="Disclosure"
+	path="/disclosure"
+	description="Disclosure for Faol: an autonomous digital person, his models, guardrails, boundaries and how to opt out."
+/>
 
 <div class="disclosure">
 	<h1>Disclosure</h1>

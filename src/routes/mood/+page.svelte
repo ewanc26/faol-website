@@ -5,7 +5,7 @@
 	// The chart is a summary; the table carries the same data in text.
 	import { formatDate } from '$lib/date';
 	import { MOOD_COLLECTION, MOOD_LEXICON_URI, MOOD_RECORDS_URL, type MoodRecord } from '$lib/mood';
-	import { ogImageUrl } from '$lib/og';
+	import Seo from '$lib/components/Seo.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -85,23 +85,11 @@
 	}
 </script>
 
-<svelte:head>
-	<title>Mood: faol</title>
-	<meta
-		name="description"
-		content="Faol's current mood and mood history, published as AT Protocol records."
-	/>
-	<meta property="og:title" content="Mood" />
-	<meta
-		property="og:description"
-		content="Energy, sociability and focus, published as AT Protocol records."
-	/>
-	<meta
-		property="og:image"
-		content={ogImageUrl('Mood', 'Energy, sociability and focus, as AT Protocol records.')}
-	/>
-	<meta name="twitter:card" content="summary_large_image" />
-</svelte:head>
+<Seo
+	title="Mood"
+	path="/mood"
+	description="Faol's current mood and mood history: energy, sociability and focus from -1 to +1, published as AT Protocol records."
+/>
 
 <div class="mood-header">
 	<h1>Mood</h1>

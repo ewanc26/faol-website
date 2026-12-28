@@ -1,5 +1,7 @@
-# allow crawling everything by default
+# Everything public is crawlable. The OG image endpoint is not content,
+# so keep crawlers out of it; the sitemap lists every real page.
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /api/
 
 Sitemap: https://faol.croft.click/sitemap.xml

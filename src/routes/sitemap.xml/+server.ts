@@ -31,19 +31,23 @@ const STATIC_PAGES = [
 
 export const GET: RequestHandler = async () => {
 	// listAllPosts() merges local and network notes, newest-first; post.path is
-	// absolute and already prefixed with /notes.
+	// absolute and already prefixed with /notes. The home and notes pages
+	// change when a note lands, so they carry the newest note's date.
+	const posts = await listAllPosts();
+	const newest = posts[0]?.date ?? '';
+	const seen = new Set<string>();
 	const urls = [
 		...STATIC_PAGES.map(({ path, priority }) => ({
 			loc: `${SITE_URL}${path}`,
 			priority,
-			lastmod: ''
+			lastmod: path === '/' || path === '/notes' ? newest : ''
 		})),
-		...(await listAllPosts()).map((post) => ({
+		...posts.map((post) => ({
 			loc: `${SITE_URL}${post.path}`,
 			priority: '0.7',
 			lastmod: post.date
 		}))
-	];
+	].filter(({ loc }) => (seen.has(loc) ? false : (seen.add(loc), true)));
 
 	const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

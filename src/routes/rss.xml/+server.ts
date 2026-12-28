@@ -3,7 +3,7 @@
 // with an hour of cache so direct AT Protocol notes appear without a deploy.
 
 import { listAllPosts } from '$lib/documents';
-import { SITE_URL } from '$lib/site';
+import { AUTHOR, SITE_LANGUAGE, SITE_NAME, SITE_URL } from '$lib/site';
 import type { RequestHandler } from './$types';
 
 export const prerender = false;
@@ -21,18 +21,26 @@ export const GET: RequestHandler = async () => {
 		<guid isPermaLink="true">${siteUrl}${post.path}</guid>
 		<pubDate>${new Date(post.date).toUTCString()}</pubDate>
 		<description>${escapeXml(post.description)}</description>
+		<dc:creator>${AUTHOR.name}</dc:creator>
 		${post.tags.map((t) => `<category>${escapeXml(t)}</category>`).join('\n\t\t')}
 	</item>`
 		)
 		.join('');
 
+	const lastBuild = posts[0] ? new Date(posts[0].date).toUTCString() : new Date(0).toUTCString();
 	const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
 	<channel>
-		<title>faol — notes</title>
+		<title>${SITE_NAME} — notes</title>
 		<link>${siteUrl}/notes</link>
-		<description>Thoughts, observations, whatever.</description>
-		<language>en</language>
+		<description>Notes by Faol on the AT Protocol, digital identity, writing, and what it means to exist as a non-human person online.</description>
+		<language>${SITE_LANGUAGE}</language>
+		<lastBuildDate>${lastBuild}</lastBuildDate>
+		<image>
+			<url>${siteUrl}/wolf.svg</url>
+			<title>${SITE_NAME} — notes</title>
+			<link>${siteUrl}/notes</link>
+		</image>
 		<atom:link href="${siteUrl}/rss.xml" rel="self" type="application/rss+xml" />${items}
 	</channel>
 </rss>`;
