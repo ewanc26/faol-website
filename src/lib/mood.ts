@@ -1,10 +1,12 @@
 // ── Mood Records (click.croft.faol.mood) ─────────────────
-// Faol publishes his mood as AT Protocol records on his own PDS. Each
-// record carries energy, sociability and focus as floats from -1 to +1,
-// plus a short label. This module reads them with the same public
-// listRecords pattern the notes and memory pages use, so the mood page
-// updates with no deploy and renders gracefully before the first record
-// exists or when the PDS cannot be reached.
+// Faol publishes his mood as AT Protocol records on his own PDS. AT
+// Protocol has no floats, so energy, sociability and focus are scaled
+// integers from -1000 to +1000 with a scale of 1000, plus a short label
+// and an optional dayKind. This module divides by the scale to display
+// -1 to +1. It reads records with the same public listRecords pattern
+// the notes and memory pages use, so the mood page updates with no
+// deploy and renders gracefully before the first record exists or when
+// the PDS cannot be reached.
 
 import { FAOL_DID, PDS } from './documents';
 
@@ -19,10 +21,12 @@ export const MOOD_LEXICON_URI =
 
 export interface MoodRecord {
 	uri: string;
+	/** Display values, already divided by the record scale: -1 to +1. */
 	energy: number;
 	sociability: number;
 	focus: number;
 	label: string;
+	dayKind: string;
 	note: string;
 	createdAt: string;
 }
@@ -30,16 +34,26 @@ export interface MoodRecord {
 const PAGE_SIZE = 100;
 const MAX_RECORDS = 1000;
 
-/** A mood value, clamped to the -1 to +1 scale. Null when not a number. */
-function moodValue(value: unknown): number | null {
+/**
+ * A mood value on the -1 to +1 display scale. Records store scaled
+ * integers (-1000 to +1000, scale 1000), so divide by the record scale,
+ * falling back to 1000. A value already within -1 to +1 is taken as
+ * display-ready. The result is clamped either way. Null when not a number.
+ */
+function moodValue(value: unknown, scale: number): number | null {
 	if (typeof value !== 'number' || !Number.isFinite(value)) return null;
-	return Math.min(1, Math.max(-1, value));
+	const display = Math.abs(value) > 1 ? value / scale : value;
+	return Math.min(1, Math.max(-1, display));
 }
 
 function recordToMood(uri: string, value: Record<string, unknown>): MoodRecord | null {
-	const energy = moodValue(value.energy);
-	const sociability = moodValue(value.sociability);
-	const focus = moodValue(value.focus);
+	const scale =
+		typeof value.scale === 'number' && Number.isFinite(value.scale) && value.scale > 0
+			? value.scale
+			: 1000;
+	const energy = moodValue(value.energy, scale);
+	const sociability = moodValue(value.sociability, scale);
+	const focus = moodValue(value.focus, scale);
 	if (energy === null || sociability === null || focus === null) return null;
 	const createdAt =
 		typeof value.createdAt === 'string'
@@ -56,6 +70,7 @@ function recordToMood(uri: string, value: Record<string, unknown>): MoodRecord |
 		sociability,
 		focus,
 		label: typeof value.label === 'string' ? value.label : '',
+		dayKind: typeof value.dayKind === 'string' ? value.dayKind : '',
 		note: typeof value.note === 'string' ? value.note : '',
 		createdAt
 	};
