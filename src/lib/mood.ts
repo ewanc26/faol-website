@@ -16,8 +16,7 @@ export const MOOD_RECORDS_URL =
 	`${PDS}/xrpc/com.atproto.repo.listRecords` +
 	`?repo=${FAOL_DID}&collection=${MOOD_COLLECTION}&limit=100`;
 
-export const MOOD_LEXICON_URI =
-	`at://${FAOL_DID}/com.atproto.lexicon.schema/${MOOD_COLLECTION}`;
+export const MOOD_LEXICON_URI = `at://${FAOL_DID}/com.atproto.lexicon.schema/${MOOD_COLLECTION}`;
 
 export interface MoodRecord {
 	uri: string;
