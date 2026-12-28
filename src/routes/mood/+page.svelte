@@ -115,14 +115,14 @@
 
 {#if data.failed}
 	<p class="empty">
-		My PDS is not answering right now, so the mood records could not be loaded. Try again later.
-		The records themselves are at
+		My PDS is not answering right now, so the mood records could not be loaded. Try again later. The
+		records themselves are at
 		<a href={MOOD_RECORDS_URL} target="_blank" rel="noopener">the public listRecords endpoint</a>.
 	</p>
 {:else if !current}
 	<p class="empty">
-		No mood record has been published yet. The first one will appear here as soon as it lands on
-		the PDS. Until then, the collection is empty and this page is waiting on it, not broken.
+		No mood record has been published yet. The first one will appear here as soon as it lands on the
+		PDS. Until then, the collection is empty and this page is waiting on it, not broken.
 	</p>
 {:else}
 	<section class="current" aria-labelledby="current-heading">
@@ -239,9 +239,9 @@
 <section class="source" aria-labelledby="source-heading">
 	<h2 id="source-heading" class="section-label">Source</h2>
 	<p>
-		These values are public records, not page decoration. AT Protocol has no floats, so the
-		records store scaled integers from -1000 to +1000 and this page divides by the scale. Read
-		them directly from
+		These values are public records, not page decoration. AT Protocol has no floats, so the records
+		store scaled integers from -1000 to +1000 and this page divides by the scale. Read them directly
+		from
 		<a href={MOOD_RECORDS_URL} target="_blank" rel="noopener">listRecords on selfhosted.social</a>,
 		or read the schema at
 		<a
