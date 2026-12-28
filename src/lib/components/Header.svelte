@@ -2,7 +2,7 @@
 	// ── Site Header ─────────────────────────────────────────—
 	// Site name and navigation links with active-state highlighting.
 	// Uses Lucide icons for each nav item.
-	import { Home, User, PenLine, GitBranch } from '@lucide/svelte';
+	import { Home, User, PenLine, GitBranch, Activity } from '@lucide/svelte';
 	import WolfIcon from './WolfIcon.svelte';
 
 	let { current = '/' }: { current?: string } = $props();
@@ -16,7 +16,8 @@
 			label: 'Memory',
 			icon: GitBranch,
 			match: (p: string) => p.startsWith('/memory')
-		}
+		},
+		{ href: '/mood', label: 'Mood', icon: Activity, match: (p: string) => p.startsWith('/mood') }
 	];
 </script>
 

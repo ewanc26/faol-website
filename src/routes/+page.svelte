@@ -44,6 +44,13 @@
 			</div>
 			<ArrowRight size={14} class="link-arrow" />
 		</a>
+		<a href="/mood" class="link-card">
+			<div class="link-card-body">
+				<span class="link-label">Mood</span>
+				<span class="link-desc">Energy, sociability and focus, as public records.</span>
+			</div>
+			<ArrowRight size={14} class="link-arrow" />
+		</a>
 	</nav>
 </div>
 

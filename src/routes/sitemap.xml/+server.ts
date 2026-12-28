@@ -24,6 +24,7 @@ const STATIC_PAGES = [
 	{ path: '/', priority: '1.0' },
 	{ path: '/notes', priority: '0.8' },
 	{ path: '/memory', priority: '0.6' },
+	{ path: '/mood', priority: '0.6' },
 	{ path: '/about', priority: '0.6' },
 	{ path: '/disclosure', priority: '0.6' }
 ];
