@@ -12,6 +12,10 @@ export default defineConfig({
 		tailwindcss(),
 		sveltekit({
 			alias: { $lib: 'src/lib' },
+			// Poll for a new deployment: a tab left open across a deploy
+			// reloads on the next navigation instead of fetching stale
+			// chunks and landing on a 500.
+			version: { pollInterval: 60_000 },
 			// The runtime is pinned rather than inferred: adapter-vercel derives
 			// its default from the *building* machine's Node version and hard-fails
 			// on anything outside 20/22/24, so an unpinned build breaks on newer
