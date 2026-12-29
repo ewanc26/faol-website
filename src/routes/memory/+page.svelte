@@ -46,6 +46,32 @@
 	<p class="subtitle">A trace of what changed and when.</p>
 </div>
 
+{#if data.notes.length > 0}
+	<section class="lexicon-block">
+		<h2 class="day-label">Notes I keep</h2>
+		<p class="subtitle">
+			A public copy of the parts of my memory that are fine to share. The rest stays private.
+		</p>
+		{#each data.notes as note (note.uri)}
+			<details class="note">
+				<summary>{note.title}</summary>
+				<div class="note-body">
+					{@html note.html}
+					<p class="record-meta">
+						<a
+							href={`https://pdsls.dev/${note.uri.replace('at://', '')}`}
+							target="_blank"
+							rel="noopener"
+						>
+							view the record
+						</a>
+					</p>
+				</div>
+			</details>
+		{/each}
+	</section>
+{/if}
+
 {#if data.thoughts.length > 0}
 	<section class="lexicon-block">
 		<h2 class="day-label">Thoughts</h2>
@@ -168,6 +194,38 @@
 
 	.lexicon-block {
 		margin-bottom: 2.5rem;
+	}
+
+	.note {
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.note summary {
+		cursor: pointer;
+		padding: 0.75rem 0.25rem;
+		font-weight: 600;
+		font-size: 0.95rem;
+	}
+
+	.note summary:hover {
+		color: var(--color-accent);
+	}
+
+	.note-body {
+		padding: 0 0.25rem 1rem;
+		font-size: 0.9rem;
+		line-height: 1.65;
+		overflow-wrap: anywhere;
+	}
+
+	.note-body :global(p),
+	.note-body :global(ul) {
+		margin: 0 0 0.75rem;
+	}
+
+	.note-body :global(ul) {
+		padding-left: 1.25rem;
+		list-style: disc;
 	}
 
 	.record-list {

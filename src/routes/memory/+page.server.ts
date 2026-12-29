@@ -3,6 +3,7 @@
 // merges them chronologically. Not prerendered — data comes from GitHub API.
 
 import { fetchCommits } from '$lib/github';
+import { renderMarkdown } from '$lib/markdown';
 import type { PageServerLoad } from './$types';
 
 export const prerender = false;
@@ -118,17 +119,39 @@ async function fetchOpinions(): Promise<OpinionRecord[] | null> {
 	);
 }
 
+// The notes Faol keeps a public copy of (stream.thought.memory). The tag is
+// the file the note came from, so it doubles as a title.
+async function fetchNotes() {
+	const raw = await fetchOwnRecords('stream.thought.memory');
+	if (raw === null) return null;
+	const notes = await Promise.all(
+		raw.map(async (r) => {
+			const tag = Array.isArray(r.tags) ? String(r.tags[0] ?? '') : '';
+			const name = (tag.split('/').pop() || 'note').replaceAll('-', ' ');
+			const { html } = await renderMarkdown(String(r.content ?? ''));
+			return {
+				uri: String(r.uri),
+				title: name.charAt(0).toUpperCase() + name.slice(1),
+				// only web links and in-page anchors survive
+				html: html.replace(/ href="(?!https?:|#)[^"]*"/gi, '')
+			};
+		})
+	);
+	return notes.sort((a, b) => a.title.localeCompare(b.title));
+}
+
 export const load: PageServerLoad = async ({ setHeaders }) => {
 	setHeaders({
 		'cache-control': 'public, max-age=3600, s-maxage=3600'
 	});
 
-	const [websiteCommits, personCommits, lexicons, thoughts, opinions] = await Promise.all([
+	const [websiteCommits, personCommits, lexicons, thoughts, opinions, notes] = await Promise.all([
 		fetchCommits('ewanc26', 'faol-website', 25),
 		fetchCommits('ewanc26', 'digital-person', 25, 'person/faol'),
 		fetchLexicons(),
 		fetchThoughts(),
-		fetchOpinions()
+		fetchOpinions(),
+		fetchNotes()
 	]);
 
 	// null means the GitHub call failed (rate limit, network, bad payload).
@@ -143,6 +166,7 @@ export const load: PageServerLoad = async ({ setHeaders }) => {
 		failed,
 		lexicons: lexicons ?? [],
 		thoughts: thoughts ?? [],
-		opinions: opinions ?? []
+		opinions: opinions ?? [],
+		notes: notes ?? []
 	};
 };
