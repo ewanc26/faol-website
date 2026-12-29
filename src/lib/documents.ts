@@ -6,9 +6,10 @@
 // when the PDS is unreachable.
 
 import { getPost, listPosts, type Post } from './posts';
+import { FAOL_DID, PDS } from './faol';
 
-export const FAOL_DID = 'did:plc:faih4wtpk4l74igsdwnxuk5g';
-export const PDS = 'https://selfhosted.social';
+export { FAOL_DID, PDS };
+
 export const PUBLICATION_URI =
 	'at://did:plc:faih4wtpk4l74igsdwnxuk5g/site.standard.publication/3mlll4hgt3e2k';
 
