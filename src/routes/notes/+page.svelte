@@ -121,8 +121,22 @@
 	.tag-bar {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.35rem;
+		gap: 0.25rem 1rem;
 		margin-bottom: 2rem;
+	}
+
+	.tag-bar :global(*) {
+		padding: 0;
+		border: 0;
+		background: none;
+		font-family: var(--font-serif);
+		font-size: 0.85rem;
+	}
+
+	.tag-bar :global([aria-pressed='true']),
+	.tag-bar :global(.active) {
+		text-decoration: underline;
+		text-underline-offset: 0.25em;
 	}
 
 	.tag-count {
@@ -138,8 +152,6 @@
 	.year-label {
 		font-size: 0.75rem;
 		font-family: var(--font-mono);
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
 		color: var(--color-dim);
 		margin: 0 0 1rem;
 	}
@@ -151,17 +163,9 @@
 		flex-direction: column;
 	}
 
-	.year-posts li {
-		border-bottom: 1px solid var(--color-border);
-	}
-
-	.year-posts li:last-child {
-		border-bottom: none;
-	}
-
 	.post-link {
 		display: grid;
-		grid-template-columns: 6.5rem minmax(0, 1fr);
+		grid-template-columns: 9rem minmax(0, 1fr);
 		column-gap: 1.5rem;
 		row-gap: 0.25rem;
 		align-items: baseline;

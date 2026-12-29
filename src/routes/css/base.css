@@ -29,10 +29,10 @@
 
 	h1,
 	h2,
-	h3,
-	nav,
-	button {
-		font-family: var(--font-sans);
+	h3 {
+		font-family: var(--font-serif);
+		font-weight: 600;
+		letter-spacing: 0;
 	}
 
 	a {

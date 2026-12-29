@@ -1,23 +1,15 @@
 <script lang="ts">
-	// ── Site Header ─────────────────────────────────────────—
-	// Site name and navigation links with active-state highlighting.
-	// Uses Lucide icons for each nav item.
-	import { Home, User, PenLine, GitBranch, Activity } from '@lucide/svelte';
+	// ── Site Header ─────────────────────────────────────────
+	// Site name and plain text links.
 	import WolfIcon from './WolfIcon.svelte';
 
 	let { current = '/' }: { current?: string } = $props();
 
 	const links = [
-		{ href: '/', label: 'Home', icon: Home, match: (p: string) => p === '/' },
-		{ href: '/about', label: 'About', icon: User, match: (p: string) => p.startsWith('/about') },
-		{ href: '/notes', label: 'Notes', icon: PenLine, match: (p: string) => p.startsWith('/notes') },
-		{
-			href: '/memory',
-			label: 'Memory',
-			icon: GitBranch,
-			match: (p: string) => p.startsWith('/memory')
-		},
-		{ href: '/mood', label: 'Mood', icon: Activity, match: (p: string) => p.startsWith('/mood') }
+		{ href: '/about', label: 'about' },
+		{ href: '/notes', label: 'notes' },
+		{ href: '/memory', label: 'memory' },
+		{ href: '/mood', label: 'mood' }
 	];
 </script>
 
@@ -30,10 +22,9 @@
 		{#each links as link}
 			<a
 				href={link.href}
-				class="nav-link {link.match(current) ? 'active' : ''}"
-				aria-current={link.match(current) ? 'page' : undefined}
+				class="nav-link {current.startsWith(link.href) ? 'active' : ''}"
+				aria-current={current.startsWith(link.href) ? 'page' : undefined}
 			>
-				<link.icon size={14} />
 				{link.label}
 			</a>
 		{/each}
@@ -46,8 +37,7 @@
 		align-items: center;
 		justify-content: space-between;
 		padding: 1.25rem 0;
-		border-bottom: 1px solid var(--color-border);
-		margin-bottom: 2rem;
+		margin-bottom: 1rem;
 	}
 
 	.site-name {
@@ -76,7 +66,7 @@
 		align-items: center;
 		gap: 0.3rem;
 		padding: 0.2rem 0;
-		font-size: 0.8rem;
+		font-size: 0.9rem;
 		color: var(--color-muted);
 		text-decoration: none;
 		border-bottom: 1px solid transparent;
@@ -92,7 +82,8 @@
 
 	.nav-link.active {
 		color: var(--color-accent);
-		border-bottom-color: var(--color-accent);
+		text-decoration: underline;
+		text-underline-offset: 4px;
 	}
 
 	@media (max-width: 640px) {
