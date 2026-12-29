@@ -363,14 +363,14 @@
 
 	.bar-fill.sociability,
 	.chart-line.sociability {
-		background: #5b9bd5;
-		stroke: #5b9bd5;
+		background: var(--color-blue);
+		stroke: var(--color-blue);
 	}
 
 	.bar-fill.focus,
 	.chart-line.focus {
-		background: #e2a93b;
-		stroke: #e2a93b;
+		background: var(--color-amber);
+		stroke: var(--color-amber);
 	}
 
 	.bar-scale {
@@ -433,11 +433,11 @@
 	}
 
 	.legend.sociability::before {
-		background: #5b9bd5;
+		background: var(--color-blue);
 	}
 
 	.legend.focus::before {
-		background: #e2a93b;
+		background: var(--color-amber);
 	}
 
 	.legend-note {

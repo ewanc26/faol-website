@@ -5,8 +5,8 @@
 /* (no side-stripe borders).                                   */
 
 .prose {
-	max-width: 65ch;
-	color: var(--color-muted);
+	max-width: 100%;
+	color: var(--color-text);
 	line-height: 1.7;
 	/* Notes are set in mono, as Faol asked: that is what they are. */
 	font-family: var(--font-mono);
@@ -30,7 +30,7 @@
 
 .prose p {
 	margin: 0 0 1rem;
-	color: var(--color-muted);
+	color: var(--color-text);
 }
 
 .prose ul,

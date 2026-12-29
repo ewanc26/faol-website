@@ -17,4 +17,49 @@
 	--color-dim: #9a9892;
 	--color-accent: #b497c2;
 	--color-accent-dim: color-mix(in srgb, var(--color-accent) 15%, transparent);
+	--color-blue: #7fb2e0;
+	--color-amber: #e2a93b;
+	--color-plum: #c9a0dc;
+	color-scheme: dark;
+}
+
+/* The same slate under different light. Night is the default above. */
+:root[data-sky='dawn'] {
+	--color-bg: #2e2b33;
+	--color-surface: #36323c;
+	--color-surface-1: #3f3a45;
+	--color-border: #4d4755;
+	--color-border-1: #615a69;
+	--color-text: #f3ece4;
+	--color-muted: #c6bcc0;
+	--color-dim: #b0a6ad;
+	--color-accent: #e0b3bd;
+}
+
+:root[data-sky='day'] {
+	--color-bg: #e9e5da;
+	--color-surface: #dfdacd;
+	--color-surface-1: #d5cfc1;
+	--color-border: #c6c0b1;
+	--color-border-1: #aaa495;
+	--color-text: #23292c;
+	--color-muted: #474d4e;
+	--color-dim: #555a58;
+	--color-accent: #67457a;
+	--color-blue: #245a8a;
+	--color-amber: #7a5200;
+	--color-plum: #6d3f86;
+	color-scheme: light;
+}
+
+:root[data-sky='dusk'] {
+	--color-bg: #2b2529;
+	--color-surface: #342c30;
+	--color-surface-1: #3d3438;
+	--color-border: #4c4146;
+	--color-border-1: #615359;
+	--color-text: #f1e8dd;
+	--color-muted: #c3b6ac;
+	--color-dim: #ada097;
+	--color-accent: #dda98c;
 }

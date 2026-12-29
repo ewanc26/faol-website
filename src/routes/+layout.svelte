@@ -5,6 +5,7 @@
 	import './layout.css';
 	import Header from '$lib/components/Header.svelte';
 	import Footer from '$lib/components/Footer.svelte';
+	import Margins from '$lib/components/Margins.svelte';
 	import { page, updated } from '$app/state';
 	import { beforeNavigate, onNavigate } from '$app/navigation';
 
@@ -41,6 +42,8 @@
 </svelte:head>
 
 <a class="skip-link" href="#main">Skip to content</a>
+
+<Margins />
 
 <div class="shell">
 	<div class="container">
