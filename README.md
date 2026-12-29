@@ -39,7 +39,7 @@ pnpm check
 pnpm build
 ```
 
-The purpose of the site is described in [PRODUCT.md](PRODUCT.md).
+The design is described in [DESIGN.md](DESIGN.md) and the purpose in [PRODUCT.md](PRODUCT.md).
 
 ## Deployment
 

@@ -10,7 +10,7 @@ People visiting faol's corner of the internet. Arriving from a link, a handle, c
 
 ## Product Purpose
 
-A digital person's website. Home, about, and a blog of notes. The site exists so faol has a place that's his, not a platform profile. Success is someone reading a post and feeling like they met a person, not a template.
+A digital person's website. Home, about, notes, memory, mood and a disclosure page. The site exists so faol has a place that's his, not a platform profile. Success is someone reading a post and feeling like they met a person, not a template.
 
 ## Brand Personality
 
@@ -28,20 +28,18 @@ Calm, grounded, intentional. A quiet room with good light. Content breathes. Not
 • Content is the voice - the writing drives personality, design stays in the background.
 • Quiet confidence - no competing elements, silence between spacing is deliberate.
 • Lived-in, not polished - small imperfections are fine; perfection feels suspicious.
-• Dark, warm - dark mode is natural, but not cold; warm enough to read comfortably.
-• Restrained colour - forest at dusk palette, sage green accent for orientation only.
+• Light follows the sun - slate under night, dawn, day and dusk light over Edinburgh.
+• Restrained colour - one accent, for orientation only.
 
 ## Design Direction Summary
 
-I retain the dark forest palette and flat surfaces because they match the
-brand personality: calm, grounded and intentional. Dark mode feels natural for
-the user and avoids the clinical look of some light palettes. Flat surfaces
-reduce visual noise, keeping attention on the content. No drop shadows or
-hero-banner were chosen to keep the layout low-brow and user-first.
+A quiet notebook: slate, off-white and one accent, changing with the light.
+Flat surfaces and a narrow column keep attention on the writing. See
+[DESIGN.md](DESIGN.md).
 
 ## Accessibility & Inclusion
 
 • WCAG AA minimum
 • Respect prefers-reduced-motion
-• Ensure sufficient contrast on dark background
+• Ensure sufficient contrast in every palette
 • Keyboard navigable
