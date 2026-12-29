@@ -30,7 +30,7 @@
 
 .prose p {
 	margin: 0 0 1rem;
-	color: var(--color-muted);
+	color: var(--color-text);
 }
 
 .prose ul,

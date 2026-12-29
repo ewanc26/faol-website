@@ -108,24 +108,13 @@
 		gap: 2rem;
 	}
 
+	/* The reading column is narrow, so contents sit above the text, not beside it. */
 	.post-sidebar {
-		display: block;
+		order: -1;
 	}
 
-	@media (min-width: 900px) {
-		.post-body {
-			grid-template-columns: 1fr 14rem;
-			align-items: start;
-		}
-
-		.post-sidebar {
-			position: sticky;
-			top: 2rem;
-		}
-
-		.post-sidebar :global(.toc) {
-			margin-bottom: 0;
-		}
+	.post-sidebar:not(:has(*)) {
+		display: none;
 	}
 
 	@media (max-width: 640px) {
