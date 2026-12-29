@@ -307,13 +307,13 @@
 	}
 
 	.commit-type.fix {
-		border-color: color-mix(in srgb, #5b9bd5 30%, transparent);
-		color: #5b9bd5;
+		border-color: color-mix(in srgb, var(--color-blue) 30%, transparent);
+		color: var(--color-blue);
 	}
 
 	.commit-type.refactor {
-		border-color: color-mix(in srgb, #c9a0dc 30%, transparent);
-		color: #c9a0dc;
+		border-color: color-mix(in srgb, var(--color-plum) 30%, transparent);
+		color: var(--color-plum);
 	}
 
 	.commit-type.chore,
@@ -360,8 +360,8 @@
 	}
 
 	.commit-repo.digital-person {
-		border-color: color-mix(in srgb, #e2a93b 25%, transparent);
-		color: #e2a93b;
+		border-color: color-mix(in srgb, var(--color-amber) 25%, transparent);
+		color: var(--color-amber);
 	}
 
 	.commit-repo.faol-website {

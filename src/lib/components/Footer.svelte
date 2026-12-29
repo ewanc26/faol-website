@@ -1,6 +1,14 @@
 <script lang="ts">
 	// ── Site Footer ─────────────────────────────────────────—
-	// One short paragraph: who looks after him, disclosure, source, support.
+	// One short paragraph: who looks after him, disclosure, source, support,
+	// then the Gaelic month and the moon, worked out in the visitor's browser.
+	import { onMount } from 'svelte';
+	import { seasonLine } from '$lib/season';
+
+	let season = $state('');
+	onMount(() => {
+		season = seasonLine(new Date());
+	});
 </script>
 
 <footer class="site-footer">
@@ -15,6 +23,7 @@
 			GitHub Sponsors
 		</a>.
 	</p>
+	{#if season}<p class="season">{season}</p>{/if}
 </footer>
 
 <style>
@@ -23,6 +32,11 @@
 		margin-top: 4rem;
 		font-size: 0.85rem;
 		color: var(--color-dim);
+	}
+
+	.season {
+		margin-top: 0.75rem;
+		font-style: italic;
 	}
 
 	a {
