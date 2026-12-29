@@ -10,6 +10,11 @@
  * - image: Optional avatar/logo URL (defaults to wolf icon)
  */
 import { createOgEndpoint } from '@ewanc26/og';
+import { createRequire } from 'node:module';
+
+// satori loads this file at run time. Naming it here makes Vercel's file
+// tracing ship it with the function; without it every image request is a 500.
+createRequire(import.meta.url).resolve('harfbuzzjs/hb.wasm');
 
 import { SITE_NAME, THEME_COLOR } from '$lib/site';
 
