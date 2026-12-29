@@ -8,7 +8,7 @@
 // deploy and renders gracefully before the first record exists or when
 // the PDS cannot be reached.
 
-import { FAOL_DID, PDS } from './documents';
+import { FAOL_DID, PDS } from './faol';
 
 export const MOOD_COLLECTION = 'click.croft.faol.mood';
 
