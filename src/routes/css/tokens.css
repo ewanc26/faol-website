@@ -1,20 +1,20 @@
 /* ── Design Tokens ─────────────────────────────────────── */
-/* Forest-floor dark palette with sage accent.               */
-/* Tonal layering: bg (deepest) < surface < surface-1.       */
-/* Accent is understated — under 10% of any screen.          */
+/* A quiet notebook: dark slate, off-white text, one heather */
+/* accent kept for links and the current page. Faol's brief. */
 
 :root {
 	--font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+	--font-serif: 'Source Serif 4', 'Source Serif Pro', Charter, 'Iowan Old Style', Georgia, serif;
 	--font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-	--color-bg: #1a1d1a;
-	--color-surface: #222622;
-	--color-surface-1: #2d312d;
-	--color-border: #3a3f3a;
-	--color-border-1: #4a4f4a;
-	--color-text: #e0e4de;
-	--color-muted: #9ea49e;
-	--color-dim: #949a94;
-	--color-accent: #7db87d;
+	--color-bg: #1c2226;
+	--color-surface: #232a2f;
+	--color-surface-1: #2b3338;
+	--color-border: #3a4349;
+	--color-border-1: #4b555c;
+	--color-text: #ece8df;
+	--color-muted: #b3b0a8;
+	--color-dim: #9a9892;
+	--color-accent: #b497c2;
 	--color-accent-dim: color-mix(in srgb, var(--color-accent) 15%, transparent);
 }

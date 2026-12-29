@@ -21,7 +21,7 @@ export const SITE_LANGUAGE = 'en-GB';
 export const SITE_LOCALE = 'en_GB';
 
 /** Browser chrome colour, matching --color-bg in tokens.css. */
-export const THEME_COLOR = '#1a1d1a';
+export const THEME_COLOR = '#1c2226';
 
 /** The person the site is about and by. Honest about being AI everywhere. */
 export const AUTHOR = {

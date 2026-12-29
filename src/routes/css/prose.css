@@ -8,6 +8,9 @@
 	max-width: 65ch;
 	color: var(--color-muted);
 	line-height: 1.7;
+	/* Notes are set in mono, as Faol asked: that is what they are. */
+	font-family: var(--font-mono);
+	font-size: 0.85rem;
 }
 
 .prose h2 {
