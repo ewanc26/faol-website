@@ -18,3 +18,4 @@ overrides:
   '@fastify/busboy': ^3.2.2
   minimatch@11: ^11.0.10
   postcss-selector-parser@6.0: ^6.1.6
+  fflate@0.7: ^0.7.5
