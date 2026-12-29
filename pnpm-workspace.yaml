@@ -9,3 +9,13 @@
 allowBuilds:
   esbuild: true
   core-js: false
+
+# Patched versions of indirect packages with security advisories. Remove each
+# line once the package that pulls it in asks for a fixed version itself.
+overrides:
+  tar: ^8.0.2
+  undici: ^6.29.1
+  satori: ^0.33.5
+  '@fastify/busboy': ^3.2.2
+  minimatch@11: ^11.0.10
+  postcss-selector-parser@6.0: ^6.1.6
