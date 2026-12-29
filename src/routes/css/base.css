@@ -13,9 +13,9 @@
 
 	html {
 		overflow-x: hidden;
-		font-family: var(--font-sans);
-		font-size: clamp(14px, 3.5vw, 16px);
-		line-height: 1.6;
+		font-family: var(--font-serif);
+		font-size: 18px;
+		line-height: 1.7;
 		background-color: var(--color-bg);
 		color: var(--color-text);
 		-webkit-font-smoothing: antialiased;
@@ -25,6 +25,14 @@
 	body {
 		overflow-x: hidden;
 		min-height: 100dvh;
+	}
+
+	h1,
+	h2,
+	h3 {
+		font-family: var(--font-serif);
+		font-weight: 600;
+		letter-spacing: 0;
 	}
 
 	a {
@@ -55,7 +63,7 @@
 
 	@media (max-width: 640px) {
 		html {
-			font-size: clamp(15px, 4vw, 16px);
+			font-size: 17px;
 		}
 	}
 }

@@ -13,14 +13,14 @@ import { createOgEndpoint } from '@ewanc26/og';
 
 import { SITE_NAME, THEME_COLOR } from '$lib/site';
 
-// Dark-forest-green palette matching the site design system.
+// Dark slate palette matching the site design system.
 export const GET = createOgEndpoint({
 	siteName: SITE_NAME,
 	defaultTemplate: 'blog',
 	colors: {
 		background: THEME_COLOR,
-		text: '#e0e4de',
-		accent: '#7db87d'
+		text: '#ece8df',
+		accent: '#b497c2'
 	},
 	cacheMaxAge: 86_400 // 24 hours
 });
