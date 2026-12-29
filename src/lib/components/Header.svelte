@@ -9,7 +9,8 @@
 		{ href: '/about', label: 'about' },
 		{ href: '/notes', label: 'notes' },
 		{ href: '/memory', label: 'memory' },
-		{ href: '/mood', label: 'mood' }
+		{ href: '/mood', label: 'mood' },
+		{ href: '/sleep', label: 'sleep' }
 	];
 </script>
 
