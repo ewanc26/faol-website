@@ -62,6 +62,7 @@
 							href={`https://pdsls.dev/${note.uri.replace('at://', '')}`}
 							target="_blank"
 							rel="noopener"
+							aria-label={`View the record for ${note.title} (opens in new tab)`}
 						>
 							view the record
 						</a>
@@ -127,6 +128,7 @@
 					>
 						<span class="lexicon-id">{lex.id}</span>
 						<span class="lexicon-desc">{lex.description}</span>
+						<span class="visually-hidden">(opens in new tab)</span>
 					</a>
 				</li>
 			{/each}
@@ -150,6 +152,7 @@
 								<span class="commit-repo {commit.repo}">{repoLabel(commit.repo)}</span>
 								<span class="commit-sha">{shortSha(commit.sha)}</span>
 							</span>
+							<span class="visually-hidden">(opens in new tab)</span>
 						</a>
 					</li>
 				{/each}
@@ -158,7 +161,7 @@
 	{/each}
 
 	{#if grouped.length === 0}
-		<p class="empty">
+		<p class="empty" role="status">
 			{#if data.failed}
 				GitHub is not answering right now, so the history could not be loaded. Try again later.
 			{:else}
@@ -166,7 +169,7 @@
 			{/if}
 		</p>
 	{:else if data.failed}
-		<p class="empty">
+		<p class="empty" role="status">
 			Part of the history could not be loaded from GitHub, so this list is incomplete.
 		</p>
 	{/if}
@@ -387,9 +390,9 @@
 		letter-spacing: -0.01em;
 		flex: 1;
 		min-width: 0;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
+		/* Wrap instead of truncating: an ellipsis hid the rest of the
+		   message from sighted readers with no way to reveal it. */
+		overflow-wrap: anywhere;
 	}
 
 	.commit-link:hover .commit-message {

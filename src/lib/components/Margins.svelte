@@ -14,7 +14,10 @@
 	];
 </script>
 
-<aside class="margins" aria-label="Scottish Gaelic place-names">
+<!-- Decorative margin notes: repeated on every page and hidden on
+     narrow screens, so they stay out of the reading order and the
+     landmark list rather than arriving before the header. -->
+<aside class="margins" aria-hidden="true">
 	{#each names as n}
 		<p class={n.side} style:top={n.top}>
 			<span lang="gd">{n.name}</span>

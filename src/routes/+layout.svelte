@@ -26,8 +26,10 @@
 
 	onNavigate((navigation) => {
 		// SvelteKit view transition: crossfade between pages.
-		// Only fires when the browser supports startViewTransition.
+		// Only fires when the browser supports startViewTransition,
+		// and never for visitors who asked for reduced motion.
 		if (!document.startViewTransition) return;
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 		return new Promise((resolve) => {
 			document.startViewTransition(async () => {
 				resolve();
@@ -49,7 +51,7 @@
 	<div class="container">
 		<Header current={page.url.pathname} />
 	</div>
-	<main id="main" class="main container">
+	<main id="main" class="main container" tabindex="-1">
 		<div class="content">
 			{@render children()}
 		</div>
@@ -77,6 +79,19 @@
 
 	.skip-link:focus {
 		left: 0;
+	}
+
+	/* The global focus outline is accent-coloured, which vanishes on
+	   this link's accent background. Use the text colour instead. */
+	.skip-link:focus-visible {
+		outline: 3px solid var(--color-text);
+		outline-offset: -3px;
+	}
+
+	/* The skip target takes focus so keyboard and screen-reader
+	   users land in the content; it is not itself interactive. */
+	.main:focus {
+		outline: none;
 	}
 
 	.shell {

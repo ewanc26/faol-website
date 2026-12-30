@@ -15,11 +15,11 @@
 </script>
 
 <header class="site-header">
-	<a href="/" class="site-name" aria-label="Home">
+	<a href="/" class="site-name" aria-label="faol, home">
 		<WolfIcon size={20} />
 		faol
 	</a>
-	<nav>
+	<nav aria-label="Primary">
 		{#each links as link}
 			<a
 				href={link.href}
@@ -44,6 +44,7 @@
 	.site-name {
 		display: inline-flex;
 		align-items: center;
+		min-height: 1.5rem;
 		gap: 0.4rem;
 		font-size: 1rem;
 		font-weight: 600;
@@ -65,8 +66,9 @@
 	.nav-link {
 		display: inline-flex;
 		align-items: center;
+		min-height: 1.5rem;
 		gap: 0.3rem;
-		padding: 0.2rem 0;
+		padding: 0.2rem 0.25rem;
 		font-size: 0.9rem;
 		color: var(--color-muted);
 		text-decoration: none;

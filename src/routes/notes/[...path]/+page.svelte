@@ -44,12 +44,14 @@
 	</header>
 
 	<div class="post-body">
-		<div class="prose">
-			{@html data.html}
-		</div>
+		<!-- Contents first in the document as well as on screen, so
+		     keyboard focus order matches the visual order. -->
 		<aside class="post-sidebar">
 			<TableOfContents toc={data.toc} />
 		</aside>
+		<div class="prose">
+			{@html data.html}
+		</div>
 	</div>
 </article>
 
@@ -95,11 +97,14 @@
 	}
 
 	.post-record {
+		display: inline-block;
+		min-height: 1.5rem;
+		padding: 0.35rem 0.25rem;
 		font-size: 0.7rem;
 		font-family: var(--font-mono);
 		color: var(--color-accent);
-		text-decoration: none;
-		border-bottom: 1px solid var(--color-accent-dim);
+		text-decoration: underline;
+		text-underline-offset: 3px;
 	}
 
 	.post-body {
@@ -109,10 +114,6 @@
 	}
 
 	/* The reading column is narrow, so contents sit above the text, not beside it. */
-	.post-sidebar {
-		order: -1;
-	}
-
 	.post-sidebar:not(:has(*)) {
 		display: none;
 	}

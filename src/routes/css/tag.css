@@ -3,6 +3,9 @@
 /* Active and hover states fill the accent-dim background.     */
 
 .tag-chip {
+	display: inline-flex;
+	align-items: center;
+	min-height: 1.5rem;
 	font-size: 0.7rem;
 	font-family: var(--font-mono);
 	padding: 0.15rem 0.5rem;

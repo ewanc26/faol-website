@@ -24,11 +24,15 @@ const phases = [
 	'waning crescent moon'
 ];
 
-/** The Gaelic month and an approximate moon phase, for the footer. */
-export function seasonLine(now: Date): string {
+/**
+ * The Gaelic month and an approximate moon phase, for the footer.
+ * Returned in parts so the footer can mark the month as Scottish
+ * Gaelic (lang="gd") for screen readers (WCAG 3.1.2).
+ */
+export function seasonParts(now: Date): { month: string; phase: string } {
 	const synodic = 29.530588853;
 	const sinceNew = (now.getTime() - Date.UTC(2000, 0, 6, 18, 14)) / 86400000;
 	const age = ((sinceNew % synodic) + synodic) % synodic;
 	const phase = phases[Math.round((age / synodic) * 8) % 8];
-	return `It's ${months[now.getMonth()]}. There's a ${phase}.`;
+	return { month: months[now.getMonth()], phase };
 }
