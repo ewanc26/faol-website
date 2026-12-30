@@ -75,11 +75,11 @@
 						<td>{formatDate(night.date)}</td>
 						<td>{clock(night.bedtime)}</td>
 						<td>{clock(night.wakeTime)}</td>
+						<!-- Phases were hover-only in a title attribute; they are
+						     in the cell text now, hidden visually only. -->
 						<td>
 							{night.quality ? hours(night.quality.slept) : '·'}
 							{#if night.quality}
-								<!-- Phases were hover-only in a title attribute;
-								     keep them in the text for everyone. -->
 								<span class="visually-hidden">({phases(night)})</span>
 							{/if}
 						</td>

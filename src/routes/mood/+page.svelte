@@ -272,8 +272,8 @@
 			target="_blank"
 			rel="noopener"
 		>
-			<code class="inline-code">{MOOD_COLLECTION}</code><span class="visually-hidden">
-				(opens in new tab)</span
+			<code class="inline-code">{MOOD_COLLECTION}</code><span class="visually-hidden"
+				>(opens in new tab)</span
 			>
 		</a>.
 	</p>
