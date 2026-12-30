@@ -2,9 +2,9 @@
 // Reads Markdown files from src/content/notes/, parses YAML frontmatter
 // via gray-matter, and builds structured PostMeta / Post objects.
 // Posts are cached in-memory after the first listPosts() call.
+// Files are bundled with import.meta.glob rather than read from disk:
+// the site runs in a Cloudflare Worker, which has no filesystem.
 
-import { readFileSync, readdirSync } from 'node:fs';
-import { resolve } from 'node:path';
 import matter from 'gray-matter';
 
 /** Frontmatter metadata for a post. */
@@ -26,7 +26,11 @@ export interface Post extends PostMeta {
 	content: string;
 }
 
-const POSTS_DIR = resolve('src/content/notes');
+const NOTE_FILES = import.meta.glob('/src/content/notes/*.{md,mdx}', {
+	query: '?raw',
+	import: 'default',
+	eager: true
+}) as Record<string, string>;
 
 /** Normalise frontmatter date to YYYY-MM-DD. Accepts Date objects or strings. */
 function toISODate(raw: unknown): string {
@@ -81,10 +85,9 @@ let cachedPosts: PostMeta[] | null = null;
 /** List all published posts, sorted newest-first. */
 export function listPosts(): PostMeta[] {
 	if (cachedPosts) return cachedPosts;
-	cachedPosts = readdirSync(POSTS_DIR)
-		.filter((f: string) => /\.mdx?$/.test(f))
-		.map((filename: string) => {
-			const raw = readFileSync(`${POSTS_DIR}/${filename}`, 'utf-8');
+	cachedPosts = Object.entries(NOTE_FILES)
+		.map(([filepath, raw]) => {
+			const filename = filepath.split('/').pop() ?? filepath;
 			const { data } = matter(raw);
 			const slug = slugFrom(filename);
 			const date = toISODate(data.date);
@@ -107,7 +110,9 @@ export function listPosts(): PostMeta[] {
 
 /** Load a single post by slug, including its raw Markdown content. */
 export function getPost(slug: string): Post {
-	const raw = readFileSync(`${POSTS_DIR}/${slug}.md`, 'utf-8');
+	const raw =
+		NOTE_FILES[`/src/content/notes/${slug}.md`] ?? NOTE_FILES[`/src/content/notes/${slug}.mdx`];
+	if (raw === undefined) throw new Error(`No such note: ${slug}`);
 	const { data, content } = matter(raw);
 	const date = toISODate(data.date);
 	return {
