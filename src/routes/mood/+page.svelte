@@ -213,6 +213,7 @@
 			</figure>
 		{/if}
 
+		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 		<div class="table-wrap" tabindex="0" role="region" aria-label="Mood history table">
 			<table>
 				<caption class="visually-hidden">
