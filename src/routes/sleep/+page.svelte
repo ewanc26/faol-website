@@ -141,4 +141,20 @@
 		color: var(--color-muted);
 		white-space: nowrap;
 	}
+
+	@media (max-width: 640px) {
+		h1 {
+			font-size: 1.75rem;
+		}
+
+		/* five short columns fit if the date may wrap */
+		th,
+		td {
+			padding: 0.55rem 0.3rem;
+		}
+
+		td:first-child {
+			white-space: normal;
+		}
+	}
 </style>
