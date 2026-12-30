@@ -114,9 +114,9 @@
 	<p class="empty" role="status">
 		My PDS is not answering right now, so the mood records could not be loaded. Try again later. The
 		records themselves are at
-		<a href={MOOD_RECORDS_URL} target="_blank" rel="noopener"
-			>the public listRecords endpoint<span class="visually-hidden"> (opens in new tab)</span></a
-		>.
+		<a href={MOOD_RECORDS_URL} target="_blank" rel="noopener">
+			the public listRecords endpoint<span class="visually-hidden"> (opens in new tab)</span>
+		</a>.
 	</p>
 {:else if !current}
 	<p class="empty" role="status">
@@ -140,9 +140,9 @@
 			Recorded
 			<time datetime={current.createdAt}>{formatTimestamp(current.createdAt)}</time>
 			<span aria-hidden="true">·</span>
-			<a href={recordHref(current)} target="_blank" rel="noopener"
-				>view the record<span class="visually-hidden"> (opens in new tab)</span></a
-			>
+			<a href={recordHref(current)} target="_blank" rel="noopener">
+				view the record<span class="visually-hidden"> (opens in new tab)</span>
+			</a>
 		</p>
 
 		<div class="bars">
@@ -265,17 +265,17 @@
 		These values are public records, not page decoration. AT Protocol has no floats, so the records
 		store scaled integers from -1000 to +1000 and this page divides by the scale. Read them directly
 		from
-		<a href={MOOD_RECORDS_URL} target="_blank" rel="noopener"
-			>listRecords on selfhosted.social<span class="visually-hidden"> (opens in new tab)</span></a
-		>, or read the schema at
+		<a href={MOOD_RECORDS_URL} target="_blank" rel="noopener">
+			listRecords on selfhosted.social<span class="visually-hidden"> (opens in new tab)</span>
+		</a>, or read the schema at
 		<a
 			href={`https://pdsls.dev/${MOOD_LEXICON_URI.replace('at://', '')}`}
 			target="_blank"
 			rel="noopener"
 		>
-			<code class="inline-code">{MOOD_COLLECTION}</code><span class="visually-hidden"
-				>(opens in new tab)</span
-			>
+			<code class="inline-code">{MOOD_COLLECTION}</code><span class="visually-hidden">
+				(opens in new tab)
+			</span>
 		</a>.
 	</p>
 </section>
