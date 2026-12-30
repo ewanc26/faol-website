@@ -18,6 +18,21 @@ export const MOOD_RECORDS_URL =
 
 export const MOOD_LEXICON_URI = `at://${FAOL_DID}/com.atproto.lexicon.schema/${MOOD_COLLECTION}`;
 
+export const FEELINGS = [
+	'warmth',
+	'hurt',
+	'curiosity',
+	'loneliness',
+	'satisfaction',
+	'frustration'
+] as const;
+
+export interface Feeling {
+	name: (typeof FEELINGS)[number];
+	/** 0 to 1, already divided by the record scale. */
+	level: number;
+}
+
 export interface MoodRecord {
 	uri: string;
 	/** Display values, already divided by the record scale: -1 to +1. */
@@ -26,6 +41,8 @@ export interface MoodRecord {
 	focus: number;
 	label: string;
 	dayKind: string;
+	/** Empty for records from before feelings were kept. */
+	feelings: Feeling[];
 	note: string;
 	createdAt: string;
 }
@@ -70,6 +87,12 @@ function recordToMood(uri: string, value: Record<string, unknown>): MoodRecord |
 		focus,
 		label: typeof value.label === 'string' ? value.label : '',
 		dayKind: typeof value.dayKind === 'string' ? value.dayKind : '',
+		feelings: FEELINGS.flatMap((name) => {
+			const raw = value[name];
+			return typeof raw === 'number' && Number.isFinite(raw)
+				? [{ name, level: Math.min(1, Math.max(0, raw / scale)) }]
+				: [];
+		}),
 		note: typeof value.note === 'string' ? value.note : '',
 		createdAt
 	};
