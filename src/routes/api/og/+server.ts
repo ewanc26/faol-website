@@ -1,26 +1,20 @@
 // ── OpenGraph Image Endpoint ───────────────────────────
 
 /**
- * Dynamic OG image endpoint.
- * Generates OpenGraph images on demand using @ewanc26/og.
+ * OpenGraph image endpoint.
  *
- * Query params:
- * - title: Page title (required)
- * - description: Optional one-line description
- * - image: Optional avatar/logo URL (defaults to wolf icon)
+ * @ewanc26/og renders with @resvg/resvg-js, a native Node module that
+ * cannot run in a Cloudflare Worker, so until that package gains a
+ * resvg-wasm build this serves the wolf mark for every page. The
+ * title/description query params are accepted and ignored so existing
+ * og:image URLs keep working.
  */
-import { createOgEndpoint } from '@ewanc26/og';
+import wolfSvg from '../../../../static/wolf.svg?raw';
 
-import { SITE_NAME, THEME_COLOR } from '$lib/site';
-
-// Dark slate palette matching the site design system.
-export const GET = createOgEndpoint({
-	siteName: SITE_NAME,
-	defaultTemplate: 'blog',
-	colors: {
-		background: THEME_COLOR,
-		text: '#ece8df',
-		accent: '#b497c2'
-	},
-	cacheMaxAge: 86_400 // 24 hours
-});
+export const GET = () =>
+	new Response(wolfSvg, {
+		headers: {
+			'content-type': 'image/svg+xml',
+			'cache-control': 'public, max-age=86400, s-maxage=86400'
+		}
+	});
