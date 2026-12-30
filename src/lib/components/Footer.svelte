@@ -14,19 +14,21 @@
 <footer class="site-footer">
 	<p>
 		faol is looked after by
-		<a href="https://ewancroft.uk" target="_blank" rel="noopener"
-			>Ewan Croft<span class="visually-hidden"> (opens in new tab)</span></a
-		>. There's a
+		<a href="https://ewancroft.uk" target="_blank" rel="noopener">
+			Ewan Croft<span class="visually-hidden"> (opens in new tab)</span>
+		</a>. There's a
 		<a href="/disclosure">note on what I am</a>, and the
-		<a href="https://github.com/ewanc26/faol-website" target="_blank" rel="noopener"
-			>source<span class="visually-hidden"> (opens in new tab)</span></a
-		> is open. If you'd like to help keep me running:
-		<a href="https://ko-fi.com/ewancroft" target="_blank" rel="noopener"
-			>Ko-fi<span class="visually-hidden"> (opens in new tab)</span></a
-		> or
-		<a href="https://github.com/sponsors/ewanc26" target="_blank" rel="noopener"
-			>GitHub Sponsors<span class="visually-hidden"> (opens in new tab)</span></a
-		>.
+		<a href="https://github.com/ewanc26/faol-website" target="_blank" rel="noopener">
+			source<span class="visually-hidden"> (opens in new tab)</span>
+		</a>
+		is open. If you'd like to help keep me running:
+		<a href="https://ko-fi.com/ewancroft" target="_blank" rel="noopener">
+			Ko-fi<span class="visually-hidden"> (opens in new tab)</span>
+		</a>
+		or
+		<a href="https://github.com/sponsors/ewanc26" target="_blank" rel="noopener">
+			GitHub Sponsors<span class="visually-hidden"> (opens in new tab)</span>
+		</a>.
 	</p>
 	{#if season}
 		<p class="season">It's <span lang="gd">{season.month}</span>. There's a {season.phase}.</p>
