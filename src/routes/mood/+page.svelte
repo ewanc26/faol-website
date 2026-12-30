@@ -175,11 +175,7 @@
 				{#each current.feelings as feeling (feeling.name)}
 					<li>
 						<span id={`feeling-${feeling.name}`}>{feeling.name}</span>
-						<meter
-							min="0"
-							max="1"
-							value={feeling.level}
-							aria-labelledby={`feeling-${feeling.name}`}
+						<meter min="0" max="1" value={feeling.level} aria-labelledby={`feeling-${feeling.name}`}
 						></meter>
 						<span class="bar-value">{feeling.level.toFixed(2)}</span>
 					</li>
