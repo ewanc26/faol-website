@@ -214,9 +214,9 @@
 								</time>
 							</td>
 							<td>{record.label || record.dayKind || '·'}</td>
-							<td class="number">{signed(record.energy)}</td>
-							<td class="number">{signed(record.sociability)}</td>
-							<td class="number">{signed(record.focus)}</td>
+							<td class="number" data-label="energy">{signed(record.energy)}</td>
+							<td class="number" data-label="sociability">{signed(record.sociability)}</td>
+							<td class="number" data-label="focus">{signed(record.focus)}</td>
 							<td>
 								<a href={recordHref(record)} target="_blank" rel="noopener">record</a>
 							</td>
@@ -444,7 +444,9 @@
 		color: var(--color-dim);
 	}
 
+	/* positioned, so the hidden header text cannot widen the page */
 	.table-wrap {
+		position: relative;
 		overflow-x: auto;
 	}
 
@@ -512,7 +514,7 @@
 		border-radius: 3px;
 		padding: 0.1em 0.35em;
 		color: var(--color-muted);
-		word-break: break-all;
+		overflow-wrap: anywhere;
 	}
 
 	.visually-hidden {
@@ -535,6 +537,56 @@
 
 		.chart svg {
 			height: 7rem;
+		}
+
+		/* each record becomes a small block: nothing scrolls sideways */
+		table,
+		tbody {
+			display: block;
+		}
+
+		thead {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0 0 0 0);
+		}
+
+		tr {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 0.15rem 0.5rem;
+			padding: 0.7rem 0;
+			border-bottom: 1px solid var(--color-border);
+		}
+
+		td {
+			padding: 0;
+			border: 0;
+			white-space: normal;
+		}
+
+		td:nth-child(1) {
+			grid-column: 1 / 3;
+			color: var(--color-text);
+		}
+
+		td:nth-child(2) {
+			text-align: right;
+		}
+
+		td[data-label]::before {
+			content: attr(data-label);
+			display: block;
+			font-family: var(--font-mono);
+			font-size: 0.65rem;
+			color: var(--color-dim);
+		}
+
+		td:last-child {
+			grid-column: 1 / -1;
+			font-size: 0.75rem;
 		}
 	}
 </style>
