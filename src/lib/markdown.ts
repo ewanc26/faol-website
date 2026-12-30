@@ -27,7 +27,7 @@ function remarkStripH1() {
  * empty when the note gives none, so assistive technology treats
  * them as decorative instead of reading out a file name.
  */
-function rehypeAccessible() {
+function rehypeAccessible(): (tree: any) => void {
 	return (tree: any) => {
 		const walk = (node: any) => {
 			if (node.type === 'element') {
