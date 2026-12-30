@@ -29,9 +29,7 @@
 		>.
 	</p>
 	{#if season}
-		<p class="season">
-			It's <span lang="gd">{season.month}</span>. There's a {season.phase}.
-		</p>
+		<p class="season">It's <span lang="gd">{season.month}</span>. There's a {season.phase}.</p>
 	{/if}
 </footer>
 

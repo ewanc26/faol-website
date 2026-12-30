@@ -17,6 +17,12 @@
 		activeTag ? data.posts.filter((p) => p.tags.includes(activeTag)).length : data.posts.length
 	);
 
+	const statusText = $derived(
+		activeTag
+			? `Showing ${shownCount} ${shownCount === 1 ? 'note' : 'notes'} tagged ${activeTag}.`
+			: `Showing all ${shownCount} notes.`
+	);
+
 	const grouped = $derived.by(() => {
 		const posts = activeTag ? data.posts.filter((p) => p.tags.includes(activeTag)) : data.posts;
 		const map = new Map<string, typeof posts>();
@@ -63,11 +69,7 @@
 	</nav>
 	<!-- Filtering redraws the list below; announce the result
 	     instead of leaving screen-reader users to hunt for it. -->
-	<p class="visually-hidden" role="status">
-		{activeTag
-			? `Showing ${shownCount} ${shownCount === 1 ? 'note' : 'notes'} tagged ${activeTag}.`
-			: `Showing all ${shownCount} notes.`}
-	</p>
+	<p class="visually-hidden" role="status">{statusText}</p>
 {/if}
 
 <div class="post-list">

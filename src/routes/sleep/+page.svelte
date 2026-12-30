@@ -57,8 +57,8 @@
 	<div class="table-wrap" tabindex="0" role="region" aria-label="Sleep history table">
 		<table>
 			<caption class="visually-hidden">
-				Recent nights, newest first: bedtime, wake time, hours slept with light, deep and dreaming
-				phases, and score. Times are UK time.
+				Recent nights, newest first, with bedtime, wake time, hours slept and phases, and score.
+				Times are UK time.
 			</caption>
 			<thead>
 				<tr>

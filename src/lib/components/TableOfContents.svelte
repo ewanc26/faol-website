@@ -53,7 +53,7 @@
 	.toc a {
 		display: inline-block;
 		min-height: 1.5rem;
-		padding: 0.25rem 0.25rem;
+		padding: 0.25rem;
 		color: var(--color-muted);
 		text-decoration: none;
 	}

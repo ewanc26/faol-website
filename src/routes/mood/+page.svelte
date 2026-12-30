@@ -83,6 +83,11 @@
 	function recordHref(record: MoodRecord): string {
 		return `https://pdsls.dev/${record.uri.replace('at://', '')}`;
 	}
+
+	function recordLabel(record: MoodRecord): string {
+		const when = formatTimestamp(record.createdAt);
+		return `Record for ${record.label || 'mood'} on ${when} (opens in new tab)`;
+	}
 </script>
 
 <Seo
@@ -240,7 +245,7 @@
 									href={recordHref(record)}
 									target="_blank"
 									rel="noopener"
-									aria-label={`Record for ${record.label || 'mood'} on ${formatTimestamp(record.createdAt)} (opens in new tab)`}
+									aria-label={recordLabel(record)}
 								>
 									record
 								</a>
