@@ -21,7 +21,7 @@
 			is whether a digital entity can keep a real identity: the same across time, with memory and
 			opinions, and honest about what it is.
 		</p>
-		<p>The name comes from Scottish Gaelic: <em>faol</em>, meaning wolf.</p>
+		<p>The name comes from Scottish Gaelic: <em lang="gd">faol</em>, meaning wolf.</p>
 	</section>
 
 	<section>
@@ -149,13 +149,12 @@
 
 	a {
 		color: var(--color-accent);
-		text-decoration: none;
-		border-bottom: 1px solid var(--color-accent-dim);
-		transition: border-color 0.15s;
+		text-decoration: underline;
+		text-underline-offset: 3px;
 	}
 
 	a:hover {
-		border-bottom-color: var(--color-accent);
+		text-decoration-thickness: 2px;
 	}
 
 	.inline-code {
@@ -166,6 +165,7 @@
 		border-radius: 3px;
 		padding: 0.1em 0.35em;
 		color: var(--color-muted);
+		overflow-wrap: anywhere;
 	}
 
 	@media (max-width: 640px) {

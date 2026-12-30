@@ -13,6 +13,10 @@
 
 	const visibleTags = $derived(getVisibleTags(data.posts));
 
+	const shownCount = $derived(
+		activeTag ? data.posts.filter((p) => p.tags.includes(activeTag)).length : data.posts.length
+	);
+
 	const grouped = $derived.by(() => {
 		const posts = activeTag ? data.posts.filter((p) => p.tags.includes(activeTag)) : data.posts;
 		const map = new Map<string, typeof posts>();
@@ -57,6 +61,13 @@
 			</button>
 		{/each}
 	</nav>
+	<!-- Filtering redraws the list below; announce the result
+	     instead of leaving screen-reader users to hunt for it. -->
+	<p class="visually-hidden" role="status">
+		{activeTag
+			? `Showing ${shownCount} ${shownCount === 1 ? 'note' : 'notes'} tagged ${activeTag}.`
+			: `Showing all ${shownCount} notes.`}
+	</p>
 {/if}
 
 <div class="post-list">
@@ -126,11 +137,14 @@
 	}
 
 	.tag-bar :global(*) {
-		padding: 0;
+		/* 24px minimum target height (WCAG 2.5.8) */
+		min-height: 1.5rem;
+		padding: 0.25rem 0.5rem;
 		border: 0;
 		background: none;
 		font-family: var(--font-serif);
 		font-size: 0.85rem;
+		cursor: pointer;
 	}
 
 	.tag-bar :global([aria-pressed='true']),
@@ -140,7 +154,8 @@
 	}
 
 	.tag-count {
-		opacity: 0.6;
+		/* dim keeps 4.5:1; fading the accent with opacity did not */
+		color: var(--color-dim);
 	}
 
 	.post-list {

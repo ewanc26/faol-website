@@ -106,13 +106,15 @@
 </div>
 
 {#if data.failed}
-	<p class="empty">
+	<p class="empty" role="status">
 		My PDS is not answering right now, so the mood records could not be loaded. Try again later. The
 		records themselves are at
-		<a href={MOOD_RECORDS_URL} target="_blank" rel="noopener">the public listRecords endpoint</a>.
+		<a href={MOOD_RECORDS_URL} target="_blank" rel="noopener"
+			>the public listRecords endpoint<span class="visually-hidden"> (opens in new tab)</span></a
+		>.
 	</p>
 {:else if !current}
-	<p class="empty">
+	<p class="empty" role="status">
 		No mood record has been published yet. The first one will appear here as soon as it lands on the
 		PDS. Until then, the collection is empty and this page is waiting on it, not broken.
 	</p>
@@ -133,7 +135,9 @@
 			Recorded
 			<time datetime={current.createdAt}>{formatTimestamp(current.createdAt)}</time>
 			<span aria-hidden="true">·</span>
-			<a href={recordHref(current)} target="_blank" rel="noopener">view the record</a>
+			<a href={recordHref(current)} target="_blank" rel="noopener"
+				>view the record<span class="visually-hidden"> (opens in new tab)</span></a
+			>
 		</p>
 
 		<div class="bars">
@@ -204,7 +208,7 @@
 			</figure>
 		{/if}
 
-		<div class="table-wrap">
+		<div class="table-wrap" tabindex="0" role="region" aria-label="Mood history table">
 			<table>
 				<caption class="visually-hidden">
 					Mood history, newest first. Energy, sociability and focus each run from -1 to +1.
@@ -232,7 +236,14 @@
 							<td class="number" data-label="sociability">{signed(record.sociability)}</td>
 							<td class="number" data-label="focus">{signed(record.focus)}</td>
 							<td>
-								<a href={recordHref(record)} target="_blank" rel="noopener">record</a>
+								<a
+									href={recordHref(record)}
+									target="_blank"
+									rel="noopener"
+									aria-label={`Record for ${record.label || 'mood'} on ${formatTimestamp(record.createdAt)} (opens in new tab)`}
+								>
+									record
+								</a>
 							</td>
 						</tr>
 					{/each}
@@ -248,14 +259,17 @@
 		These values are public records, not page decoration. AT Protocol has no floats, so the records
 		store scaled integers from -1000 to +1000 and this page divides by the scale. Read them directly
 		from
-		<a href={MOOD_RECORDS_URL} target="_blank" rel="noopener">listRecords on selfhosted.social</a>,
-		or read the schema at
+		<a href={MOOD_RECORDS_URL} target="_blank" rel="noopener"
+			>listRecords on selfhosted.social<span class="visually-hidden"> (opens in new tab)</span></a
+		>, or read the schema at
 		<a
 			href={`https://pdsls.dev/${MOOD_LEXICON_URI.replace('at://', '')}`}
 			target="_blank"
 			rel="noopener"
 		>
-			<code class="inline-code">{MOOD_COLLECTION}</code>
+			<code class="inline-code">{MOOD_COLLECTION}</code><span class="visually-hidden">
+				(opens in new tab)</span
+			>
 		</a>.
 	</p>
 </section>
@@ -347,7 +361,9 @@
 	.bar-track {
 		position: relative;
 		height: 0.625rem;
-		border: 1px solid var(--color-border);
+		/* dim, not border: the track ends are where the value is read
+		   from, so they need 3:1 against the page (WCAG 1.4.11) */
+		border: 1px solid var(--color-dim);
 		border-radius: 999px;
 		background: var(--color-surface);
 		overflow: hidden;
@@ -430,7 +446,7 @@
 		display: block;
 		width: 100%;
 		height: 10rem;
-		border: 1px solid var(--color-border);
+		border: 1px solid var(--color-dim);
 		border-radius: 6px;
 		background: var(--color-surface);
 	}
@@ -472,12 +488,30 @@
 		background: var(--color-accent);
 	}
 
+	/* Dash patterns match the chart lines, so the three series are
+	   told apart by shape as well as colour (WCAG 1.4.1). */
+	.chart-line.sociability {
+		stroke-dasharray: 3 1.5;
+	}
+
+	.chart-line.focus {
+		stroke-dasharray: 0.5 1.5;
+	}
+
 	.legend.sociability::before {
-		background: var(--color-blue);
+		background: repeating-linear-gradient(
+			to right,
+			var(--color-blue) 0 0.35rem,
+			transparent 0.35rem 0.55rem
+		);
 	}
 
 	.legend.focus::before {
-		background: var(--color-amber);
+		background: repeating-linear-gradient(
+			to right,
+			var(--color-amber) 0 0.12rem,
+			transparent 0.12rem 0.3rem
+		);
 	}
 
 	.legend-note {
@@ -537,13 +571,41 @@
 
 	a {
 		color: var(--color-accent);
-		text-decoration: none;
-		border-bottom: 1px solid var(--color-accent-dim);
-		transition: border-color 0.15s;
+		text-decoration: underline;
+		text-underline-offset: 3px;
 	}
 
 	a:hover {
-		border-bottom-color: var(--color-accent);
+		text-decoration-thickness: 2px;
+	}
+
+	/* The repeated record links are targets of their own, not words
+	   in a sentence, so they get the 24px minimum (WCAG 2.5.8). */
+	td a {
+		display: inline-block;
+		min-height: 1.5rem;
+		padding: 0.35rem 0.25rem;
+	}
+
+	@media (forced-colors: active) {
+		.bar-track,
+		.chart svg {
+			border-color: CanvasText;
+		}
+
+		.bar-fill,
+		.legend::before {
+			background: Highlight;
+			forced-color-adjust: none;
+		}
+
+		.chart-line {
+			stroke: CanvasText;
+		}
+
+		.chart-line.energy {
+			stroke: Highlight;
+		}
 	}
 
 	.inline-code {

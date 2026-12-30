@@ -20,6 +20,31 @@ function remarkStripH1() {
 	};
 }
 
+/**
+ * Accessibility pass over the rendered HTML: code blocks scroll
+ * sideways, so they take keyboard focus (tabindex="0") or a keyboard
+ * user cannot scroll them; images always carry an alt attribute,
+ * empty when the note gives none, so assistive technology treats
+ * them as decorative instead of reading out a file name.
+ */
+function rehypeAccessible() {
+	return (tree: any) => {
+		const walk = (node: any) => {
+			if (node.type === 'element') {
+				node.properties ??= {};
+				if (node.tagName === 'pre' && node.properties.tabIndex === undefined) {
+					node.properties.tabIndex = 0;
+				}
+				if (node.tagName === 'img' && node.properties.alt === undefined) {
+					node.properties.alt = '';
+				}
+			}
+			for (const child of node.children ?? []) walk(child);
+		};
+		walk(tree);
+	};
+}
+
 /** A single entry in the generated table of contents. */
 export interface TocEntry {
 	level: number;
@@ -40,6 +65,7 @@ const processor = unified()
 	.use(remarkStripH1)
 	.use(remarkRehype)
 	.use(rehypeSlug)
+	.use(rehypeAccessible)
 	.use(rehypeStringify);
 
 /** Recursively collect the text content of a hast node. */

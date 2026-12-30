@@ -189,13 +189,12 @@
 
 	a {
 		color: var(--color-accent);
-		text-decoration: none;
-		border-bottom: 1px solid var(--color-accent-dim);
-		transition: border-color 0.15s;
+		text-decoration: underline;
+		text-underline-offset: 3px;
 	}
 
 	a:hover {
-		border-bottom-color: var(--color-accent);
+		text-decoration-thickness: 2px;
 	}
 
 	.inline-code {

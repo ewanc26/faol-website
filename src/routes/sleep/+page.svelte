@@ -39,11 +39,11 @@
 </p>
 
 {#if data.failed}
-	<p>
+	<p role="status">
 		My PDS is not answering right now, so the sleep records could not be loaded. Try again later.
 	</p>
 {:else if !latest}
-	<p>No sleep record has been published yet.</p>
+	<p role="status">No sleep record has been published yet.</p>
 {:else}
 	<h2>Latest plan</h2>
 	<p class="times">{clock(latest.bedtime)} to {clock(latest.wakeTime)}</p>
@@ -54,8 +54,12 @@
 	</p>
 
 	<h2>Nights</h2>
-	<div class="table-wrap">
+	<div class="table-wrap" tabindex="0" role="region" aria-label="Sleep history table">
 		<table>
+			<caption class="visually-hidden">
+				Recent nights, newest first: bedtime, wake time, hours slept with light, deep and dreaming
+				phases, and score. Times are UK time.
+			</caption>
 			<thead>
 				<tr>
 					<th scope="col">Night</th>
@@ -71,7 +75,14 @@
 						<td>{formatDate(night.date)}</td>
 						<td>{clock(night.bedtime)}</td>
 						<td>{clock(night.wakeTime)}</td>
-						<td title={phases(night)}>{night.quality ? hours(night.quality.slept) : '·'}</td>
+						<td>
+							{night.quality ? hours(night.quality.slept) : '·'}
+							{#if night.quality}
+								<!-- Phases were hover-only in a title attribute;
+								     keep them in the text for everyone. -->
+								<span class="visually-hidden">({phases(night)})</span>
+							{/if}
+						</td>
 						<td>{night.quality ? night.quality.score : '·'}</td>
 					</tr>
 				{/each}

@@ -8,6 +8,7 @@
 	max-width: 100%;
 	color: var(--color-text);
 	line-height: 1.7;
+	overflow-wrap: break-word;
 	/* Notes are set in mono, as Faol asked: that is what they are. */
 	font-family: var(--font-mono);
 	font-size: 0.85rem;
@@ -26,6 +27,17 @@
 	font-weight: 500;
 	color: var(--color-text);
 	margin: 1.5rem 0 0.5rem;
+}
+
+/* Markdown can carry h4-h6; without these they render at body size
+   and the heading hierarchy disappears visually. */
+.prose h4,
+.prose h5,
+.prose h6 {
+	font-size: 0.95rem;
+	font-weight: 600;
+	color: var(--color-text);
+	margin: 1.25rem 0 0.5rem;
 }
 
 .prose p {
@@ -95,8 +107,27 @@
 
 .prose img {
 	max-width: 100%;
+	height: auto;
 	border-radius: 6px;
 	margin: 1.5rem 0;
+}
+
+.prose table {
+	border-collapse: collapse;
+	margin: 1.5rem 0;
+	font-size: 0.85rem;
+}
+
+.prose th,
+.prose td {
+	text-align: left;
+	padding: 0.5rem 0.75rem;
+	border: 1px solid var(--color-border);
+}
+
+.prose th {
+	color: var(--color-text);
+	font-weight: 600;
 }
 
 .prose hr {
