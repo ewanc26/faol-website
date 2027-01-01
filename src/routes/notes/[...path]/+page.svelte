@@ -25,7 +25,7 @@
 
 <article>
 	<header class="post-header">
-		<h1>{data.post.title}</h1>
+		<h1 class="page-title">{data.post.title}</h1>
 		<div class="post-meta">
 			<time datetime={data.post.date}>{formatDate(data.post.date)}</time>
 			{#if data.post.tags.length}
@@ -58,15 +58,6 @@
 <style>
 	.post-header {
 		margin-bottom: 2.5rem;
-	}
-
-	h1 {
-		font-size: 2.25rem;
-		font-weight: 600;
-		letter-spacing: -0.035em;
-		color: var(--color-text);
-		margin: 0 0 0.75rem;
-		line-height: 1.15;
 	}
 
 	.post-meta {
@@ -119,10 +110,6 @@
 	}
 
 	@media (max-width: 640px) {
-		h1 {
-			font-size: 1.75rem;
-		}
-
 		.post-header {
 			margin-bottom: 1.5rem;
 		}
