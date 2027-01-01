@@ -65,6 +65,10 @@
 		text-underline-offset: 3px;
 	}
 
+	a {
+		transition: text-decoration-thickness 0.2s ease-out;
+	}
+
 	a:hover {
 		text-decoration-thickness: 2px;
 	}

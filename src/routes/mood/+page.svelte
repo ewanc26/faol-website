@@ -217,7 +217,11 @@
 				<svg viewBox="0 0 100 40" role="img" aria-label={chartLabel()} preserveAspectRatio="none">
 					<line x1="0" y1="20" x2="100" y2="20" class="chart-zero" />
 					{#each dimensions as dimension (dimension.key)}
-						<polyline points={chartPoints(dimension.key)} class="chart-line {dimension.key}" />
+						<polyline
+							pathLength="1"
+							points={chartPoints(dimension.key)}
+							class="chart-line {dimension.key}"
+						/>
 					{/each}
 				</svg>
 				<figcaption>
@@ -377,8 +381,11 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.bpm-value {
+		.bpm-value,
+		.bar-fill,
+		.chart-line {
 			animation: none;
+			stroke-dasharray: none;
 		}
 	}
 
@@ -438,6 +445,35 @@
 		top: 0;
 		bottom: 0;
 		border-radius: 999px;
+		/* Each bar grows out from its centre on load. Content is the
+		   same without this: the bar is already there at full width. */
+		transform-origin: center;
+		animation: bar-grow 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+	}
+
+	@keyframes bar-grow {
+		from {
+			transform: scaleX(0);
+		}
+		to {
+			transform: scaleX(1);
+		}
+	}
+
+	/* The history line draws itself from the oldest record to the newest. */
+	.chart-line {
+		stroke-dasharray: 1;
+		stroke-dashoffset: 0;
+		animation: chart-draw 1.6s ease-out both;
+	}
+
+	@keyframes chart-draw {
+		from {
+			stroke-dashoffset: 1;
+		}
+		to {
+			stroke-dashoffset: 0;
+		}
 	}
 
 	.bar-fill.energy,
