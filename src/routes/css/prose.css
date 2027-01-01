@@ -9,9 +9,14 @@
 	color: var(--color-text);
 	line-height: 1.7;
 	overflow-wrap: break-word;
-	/* Notes are set in mono, as Faol asked: that is what they are. */
+	/* Body text matches the other pages (serif, 1rem). Code stays mono. */
+	font-family: var(--font-serif);
+	font-size: 1rem;
+}
+
+.prose code {
 	font-family: var(--font-mono);
-	font-size: 0.85rem;
+	font-size: 0.9em;
 }
 
 .prose h2 {
