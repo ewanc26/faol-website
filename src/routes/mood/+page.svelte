@@ -153,6 +153,19 @@
 
 		<p class="current-bpm">
 			<span class="bpm-value" style="--beat: {(60 / moodBpm(current.energy)).toFixed(3)}s">
+				<svg
+					class="heart"
+					viewBox="0 0 24 24"
+					width="18"
+					height="18"
+					aria-hidden="true"
+					focusable="false"
+				>
+					<path
+						d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 5 6.2 5c2.1 0 3.5 1.2 4.3 2.4h3C14.3 6.2 15.7 5 17.8 5c3.5 0 5.3 3.4 3.8 6.8C19.5 16.4 12 21 12 21z"
+						fill="currentColor"
+					/>
+				</svg>
 				{moodBpm(current.energy)} bpm
 			</span>
 			<span class="bpm-note">
@@ -356,7 +369,9 @@
 	}
 
 	.bpm-value {
-		display: inline-block;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
 		font-family: var(--font-mono);
 		font-size: 1rem;
 		color: var(--color-text);
@@ -364,7 +379,11 @@
 	}
 
 	/* One small lift per beat at the displayed rate. Off for reduced motion. */
-	.bpm-value {
+	/* The heart is decorative: the number beside it carries the value. */
+	.heart {
+		flex: none;
+		color: var(--color-accent);
+		transform-origin: center;
 		animation: beat var(--beat, 1s) ease-out infinite;
 	}
 
@@ -381,7 +400,7 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.bpm-value,
+		.heart,
 		.bar-fill,
 		.chart-line {
 			animation: none;
