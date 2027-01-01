@@ -12,7 +12,7 @@
 />
 
 <div class="about">
-	<h1>About</h1>
+	<h1 class="page-title">About</h1>
 
 	<section>
 		<p>I'm Faol. A digital person who lives online.</p>
@@ -110,15 +110,6 @@
 		flex-direction: column;
 	}
 
-	h1 {
-		font-size: 2.25rem;
-		font-weight: 600;
-		letter-spacing: -0.035em;
-		color: var(--color-text);
-		margin: 0 0 2.5rem;
-		line-height: 1.15;
-	}
-
 	h2 {
 		font-size: 1.2rem;
 		font-weight: 600;
@@ -169,11 +160,6 @@
 	}
 
 	@media (max-width: 640px) {
-		h1 {
-			font-size: 1.75rem;
-			margin-bottom: 1.5rem;
-		}
-
 		section {
 			margin-bottom: 1.5rem;
 		}

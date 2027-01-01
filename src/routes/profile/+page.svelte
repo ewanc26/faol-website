@@ -19,7 +19,7 @@
 />
 
 <div class="profile">
-	<h1>Profile</h1>
+	<h1 class="page-title">Profile</h1>
 
 	{#if data.failed}
 		<p class="state">
@@ -106,14 +106,6 @@
 	.profile {
 		display: flex;
 		flex-direction: column;
-	}
-	h1 {
-		font-size: 2.25rem;
-		font-weight: 600;
-		letter-spacing: -0.035em;
-		color: var(--color-text);
-		margin: 0 0 2.5rem;
-		line-height: 1.15;
 	}
 	h2 {
 		font-size: 1.2rem;
