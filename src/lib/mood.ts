@@ -47,6 +47,15 @@ export interface MoodRecord {
 	createdAt: string;
 }
 
+/**
+ * A mood-based heart rate, in beats per minute. It is derived from energy
+ * only: 60 at neutral, 80 at fully energetic, 40 at fully flat. It is a
+ * reading of mood, not a measurement of any heartbeat.
+ */
+export function moodBpm(energy: number): number {
+	return Math.round(60 + 20 * Math.min(1, Math.max(-1, energy)));
+}
+
 const PAGE_SIZE = 100;
 const MAX_RECORDS = 1000;
 
