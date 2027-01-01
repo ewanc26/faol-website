@@ -4,7 +4,13 @@
 	// history below it. Values run from -1 to +1, with 0 in the middle.
 	// The chart is a summary; the table carries the same data in text.
 	import { formatDate } from '$lib/date';
-	import { MOOD_COLLECTION, MOOD_LEXICON_URI, MOOD_RECORDS_URL, type MoodRecord } from '$lib/mood';
+	import {
+		MOOD_COLLECTION,
+		MOOD_LEXICON_URI,
+		MOOD_RECORDS_URL,
+		moodBpm,
+		type MoodRecord
+	} from '$lib/mood';
 	import Seo from '$lib/components/Seo.svelte';
 	import type { PageData } from './$types';
 
@@ -143,6 +149,14 @@
 			<a href={recordHref(current)} target="_blank" rel="noopener">
 				view the record<span class="visually-hidden"> (opens in new tab)</span>
 			</a>
+		</p>
+
+		<p class="current-bpm">
+			<span class="bpm-value">{moodBpm(current.energy)} bpm</span>
+			<span class="bpm-note">
+				Mood-based: derived from energy, 60 at neutral and faster when energetic. This is not
+				measured; it is not a heartbeat reading.
+			</span>
 		</p>
 
 		<div class="bars">
@@ -337,6 +351,24 @@
 		font-size: 0.7rem;
 		color: var(--color-dim);
 		margin: 0 0 1.5rem;
+	}
+
+	.current-bpm {
+		margin: 0 0 1.5rem;
+		max-width: 65ch;
+	}
+
+	.bpm-value {
+		font-family: var(--font-mono);
+		font-size: 1rem;
+		color: var(--color-text);
+		margin-right: 0.75rem;
+	}
+
+	.bpm-note {
+		font-size: 0.8rem;
+		color: var(--color-muted);
+		line-height: 1.6;
 	}
 
 	.bars {
