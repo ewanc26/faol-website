@@ -156,13 +156,13 @@
 				<svg
 					class="heart"
 					viewBox="0 0 24 24"
-					width="18"
-					height="18"
+					width="28"
+					height="28"
 					aria-hidden="true"
 					focusable="false"
 				>
 					<path
-						d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 5 6.2 5c2.1 0 3.5 1.2 4.3 2.4h3C14.3 6.2 15.7 5 17.8 5c3.5 0 5.3 3.4 3.8 6.8C19.5 16.4 12 21 12 21z"
+						d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
 						fill="currentColor"
 					/>
 				</svg>
@@ -213,8 +213,17 @@
 				{#each current.feelings as feeling (feeling.name)}
 					<li>
 						<span id={`feeling-${feeling.name}`}>{feeling.name}</span>
-						<meter min="0" max="1" value={feeling.level} aria-labelledby={`feeling-${feeling.name}`}
-						></meter>
+						<div
+							class="feel-track"
+							role="meter"
+							aria-labelledby={`feeling-${feeling.name}`}
+							aria-valuemin="0"
+							aria-valuemax="1"
+							aria-valuenow={feeling.level}
+							aria-valuetext={feeling.level.toFixed(2)}
+						>
+							<span class="feel-fill" style="width: {feeling.level * 100}%"></span>
+						</div>
 						<span class="bar-value">{feeling.level.toFixed(2)}</span>
 					</li>
 				{/each}
@@ -402,6 +411,7 @@
 	@media (prefers-reduced-motion: reduce) {
 		.heart,
 		.bar-fill,
+		.feel-fill,
 		.chart-line {
 			animation: none;
 			stroke-dasharray: none;
@@ -543,9 +553,25 @@
 		color: var(--color-muted);
 	}
 
-	.feelings meter {
-		width: 100%;
+	/* Same track and fill as the three bars above, filling from the left. */
+	.feel-track {
+		position: relative;
 		height: 0.625rem;
+		border: 1px solid var(--color-dim);
+		border-radius: 999px;
+		background: var(--color-surface);
+		overflow: hidden;
+	}
+
+	.feel-fill {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: 0;
+		border-radius: 999px;
+		background: var(--color-muted);
+		transform-origin: left;
+		animation: bar-grow 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 	}
 
 	.chart {
@@ -699,11 +725,13 @@
 
 	@media (forced-colors: active) {
 		.bar-track,
+		.feel-track,
 		.chart svg {
 			border-color: CanvasText;
 		}
 
 		.bar-fill,
+		.feel-fill,
 		.legend::before {
 			background: Highlight;
 			forced-color-adjust: none;
