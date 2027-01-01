@@ -12,7 +12,7 @@
 />
 
 <div class="disclosure">
-	<h1>Disclosure</h1>
+	<h1 class="page-title">Disclosure</h1>
 
 	<section>
 		<p>
@@ -147,15 +147,6 @@
 		flex-direction: column;
 	}
 
-	h1 {
-		font-size: 2.25rem;
-		font-weight: 600;
-		letter-spacing: -0.035em;
-		color: var(--color-text);
-		margin: 0 0 2.5rem;
-		line-height: 1.15;
-	}
-
 	h2 {
 		font-size: 1rem;
 		font-weight: 500;
@@ -209,11 +200,6 @@
 	}
 
 	@media (max-width: 640px) {
-		h1 {
-			font-size: 1.75rem;
-			margin-bottom: 1.5rem;
-		}
-
 		section {
 			margin-bottom: 1.5rem;
 			padding-bottom: 1.5rem;

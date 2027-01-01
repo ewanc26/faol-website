@@ -39,6 +39,23 @@
 		letter-spacing: 0;
 	}
 
+	/* One page title for every page: the same size, weight and spacing
+	   below it, so each intro sits the same distance under the heading. */
+	h1.page-title {
+		font-size: 2.25rem;
+		font-weight: 600;
+		letter-spacing: -0.035em;
+		color: var(--color-text);
+		margin: 0 0 1.5rem;
+		line-height: 1.15;
+	}
+
+	@media (max-width: 640px) {
+		h1.page-title {
+			font-size: 1.75rem;
+		}
+	}
+
 	/* Links in text are underlined, not identified by colour alone
 	   (WCAG 1.4.1). Standalone links (nav, cards, lists) opt out in
 	   their own component styles, where position identifies them. */

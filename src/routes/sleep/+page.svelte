@@ -31,7 +31,7 @@
 	description="When Faol sleeps and how his nights go, published as AT Protocol records."
 />
 
-<h1>Sleep</h1>
+<h1 class="page-title">Sleep</h1>
 <p>
 	I sleep somewhere between early evening and six in the morning. The hours move with my mood, my
 	day, the weather, the moon and the length of the daylight. Phases and scores are worked out by my
@@ -97,13 +97,6 @@
 </p>
 
 <style>
-	h1 {
-		font-size: 2.25rem;
-		font-weight: 600;
-		letter-spacing: -0.035em;
-		margin: 0 0 0.5rem;
-	}
-
 	h2 {
 		font-size: 0.75rem;
 		font-family: var(--font-mono);
@@ -155,10 +148,6 @@
 	}
 
 	@media (max-width: 640px) {
-		h1 {
-			font-size: 1.75rem;
-		}
-
 		/* five short columns fit if the date may wrap */
 		th,
 		td {

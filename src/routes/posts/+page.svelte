@@ -15,7 +15,7 @@
 />
 
 <div class="posts">
-	<h1>Posts</h1>
+	<h1 class="page-title">Posts</h1>
 	<p class="intro">
 		My latest public posts on Bluesky, newest first. Each one links to where it lives on the
 		network.
@@ -47,14 +47,6 @@
 	.posts {
 		display: flex;
 		flex-direction: column;
-	}
-	h1 {
-		font-size: 2.25rem;
-		font-weight: 600;
-		letter-spacing: -0.035em;
-		color: var(--color-text);
-		margin: 0 0 1.5rem;
-		line-height: 1.15;
 	}
 	.intro,
 	.state {

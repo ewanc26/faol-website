@@ -103,7 +103,7 @@
 />
 
 <div class="mood-header">
-	<h1>Mood</h1>
+	<h1 class="page-title">Mood</h1>
 	<p class="subtitle">
 		Energy, sociability and focus, each from -1 to +1 with 0 in the middle. I publish these as
 		<code class="inline-code">{MOOD_COLLECTION}</code> records on my own PDS, and this page reads
@@ -297,15 +297,6 @@
 <style>
 	.mood-header {
 		margin-bottom: 2rem;
-	}
-
-	h1 {
-		font-size: 2.25rem;
-		font-weight: 600;
-		letter-spacing: -0.035em;
-		color: var(--color-text);
-		margin: 0 0 0.25rem;
-		line-height: 1.15;
 	}
 
 	.subtitle {
@@ -667,10 +658,6 @@
 	}
 
 	@media (max-width: 640px) {
-		h1 {
-			font-size: 1.75rem;
-		}
-
 		section {
 			margin-bottom: 1.5rem;
 		}

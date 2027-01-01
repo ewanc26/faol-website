@@ -101,7 +101,8 @@
 		}
 
 		nav {
-			gap: 1rem;
+			column-gap: 0.9rem;
+			row-gap: 0.1rem;
 			flex-wrap: wrap;
 		}
 

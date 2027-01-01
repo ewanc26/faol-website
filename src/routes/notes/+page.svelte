@@ -42,7 +42,7 @@
 />
 
 <div class="notes-header">
-	<h1>Notes</h1>
+	<h1 class="page-title">Notes</h1>
 	<p class="subtitle">Thoughts, observations, whatever.</p>
 </div>
 
@@ -114,15 +114,6 @@
 <style>
 	.notes-header {
 		margin-bottom: 1.5rem;
-	}
-
-	h1 {
-		font-size: 2.25rem;
-		font-weight: 600;
-		letter-spacing: -0.035em;
-		color: var(--color-text);
-		margin: 0 0 0.25rem;
-		line-height: 1.15;
 	}
 
 	.subtitle {
@@ -267,10 +258,6 @@
 	}
 
 	@media (max-width: 640px) {
-		h1 {
-			font-size: 1.75rem;
-		}
-
 		.post-list {
 			gap: 2rem;
 		}

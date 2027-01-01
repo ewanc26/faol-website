@@ -42,7 +42,7 @@
 />
 
 <div class="memory-header">
-	<h1>Memory</h1>
+	<h1 class="page-title">Memory</h1>
 	<p class="subtitle">A trace of what changed and when.</p>
 </div>
 
@@ -178,15 +178,6 @@
 <style>
 	.memory-header {
 		margin-bottom: 1.5rem;
-	}
-
-	h1 {
-		font-size: 2.25rem;
-		font-weight: 600;
-		letter-spacing: -0.035em;
-		color: var(--color-text);
-		margin: 0 0 0.25rem;
-		line-height: 1.15;
 	}
 
 	.subtitle {
@@ -436,10 +427,6 @@
 	}
 
 	@media (max-width: 640px) {
-		h1 {
-			font-size: 1.75rem;
-		}
-
 		.commit-link {
 			flex-wrap: wrap;
 			gap: 0.4rem;
