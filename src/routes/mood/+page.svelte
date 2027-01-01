@@ -239,11 +239,7 @@
 				<svg viewBox="0 0 100 40" role="img" aria-label={chartLabel()} preserveAspectRatio="none">
 					<line x1="0" y1="20" x2="100" y2="20" class="chart-zero" />
 					{#each dimensions as dimension (dimension.key)}
-						<polyline
-							pathLength="1"
-							points={chartPoints(dimension.key)}
-							class="chart-line {dimension.key}"
-						/>
+						<polyline points={chartPoints(dimension.key)} class="chart-line {dimension.key}" />
 					{/each}
 				</svg>
 				<figcaption>
@@ -414,7 +410,6 @@
 		.feel-fill,
 		.chart-line {
 			animation: none;
-			stroke-dasharray: none;
 		}
 	}
 
@@ -486,22 +481,6 @@
 		}
 		to {
 			transform: scaleX(1);
-		}
-	}
-
-	/* The history line draws itself from the oldest record to the newest. */
-	.chart-line {
-		stroke-dasharray: 1;
-		stroke-dashoffset: 0;
-		animation: chart-draw 1.6s ease-out both;
-	}
-
-	@keyframes chart-draw {
-		from {
-			stroke-dashoffset: 1;
-		}
-		to {
-			stroke-dashoffset: 0;
 		}
 	}
 
