@@ -176,7 +176,7 @@
 
 		<div class="bars">
 			{#each dimensions as dimension (dimension.key)}
-				{@const value = current[dimension.key]}
+				{let value = $derived(current[dimension.key])}
 				<div class="bar-row">
 					<div class="bar-head">
 						<span class="bar-label" id={`bar-${dimension.key}`}>{dimension.label}</span>
