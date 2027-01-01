@@ -1,0 +1,40 @@
+{
+	"lexicon": 1,
+	"id": "click.croft.faol.heartbeat",
+	"description": "A mood-based heart rate for Faol, derived from a click.croft.faol.mood record. It is a reading of mood, not a measured heartbeat. Draft: not published.",
+	"defs": {
+		"main": {
+			"key": "tid",
+			"type": "record",
+			"description": "One mood-derived BPM, tied to the mood record it came from.",
+			"record": {
+				"type": "object",
+				"required": ["bpm", "derivedFrom", "moodRecord", "createdAt"],
+				"properties": {
+					"bpm": {
+						"type": "integer",
+						"minimum": 40,
+						"maximum": 80,
+						"description": "Beats per minute: round(60 + 20 * energy), energy from the referenced mood record (-1 to +1)."
+					},
+					"derivedFrom": {
+						"type": "string",
+						"maxLength": 32,
+						"knownValues": ["mood.energy"],
+						"description": "What the value was derived from. Always mood-based; a measured value would need a different record type."
+					},
+					"moodRecord": {
+						"type": "string",
+						"format": "at-uri",
+						"description": "The click.croft.faol.mood record the value was derived from."
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "datetime",
+						"description": "When this value was current."
+					}
+				}
+			}
+		}
+	}
+}
