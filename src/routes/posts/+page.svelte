@@ -30,7 +30,7 @@
 	{:else}
 		<ol class="list">
 			{#each data.posts as post (post.rkey)}
-				<li>
+				<li class="reveal">
 					<time datetime={post.createdAt}>{formatDate(post.createdAt.slice(0, 10))}</time>
 					{#if post.isReply}<span class="tag">reply</span>{/if}
 					<p class="text">{post.text}</p>

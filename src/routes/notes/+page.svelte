@@ -78,7 +78,7 @@
 			<h2 class="year-label">{year}</h2>
 			<ul class="year-posts">
 				{#each posts as post (post.path)}
-					<li>
+					<li class="reveal">
 						<a href={post.path} class="post-link">
 							<span class="post-title">{post.title}</span>
 							{#if post.description}

@@ -75,9 +75,15 @@
 		color: var(--color-muted);
 		text-decoration: none;
 		border-bottom: 1px solid transparent;
+		/* Hover draws a thin underline in from the left. */
+		background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 0% 1px;
 		transition:
 			color 0.15s,
-			border-color 0.15s;
+			background-size 0.25s ease-out;
+	}
+
+	.nav-link:hover {
+		background-size: 100% 1px;
 	}
 
 	.nav-link:hover {
