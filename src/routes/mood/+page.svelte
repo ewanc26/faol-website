@@ -152,7 +152,9 @@
 		</p>
 
 		<p class="current-bpm">
-			<span class="bpm-value">{moodBpm(current.energy)} bpm</span>
+			<span class="bpm-value" style="--beat: {(60 / moodBpm(current.energy)).toFixed(3)}s">
+				{moodBpm(current.energy)} bpm
+			</span>
 			<span class="bpm-note">
 				Mood-based: derived from energy, 60 at neutral and faster when energetic. This is not
 				measured; it is not a heartbeat reading.
@@ -350,10 +352,34 @@
 	}
 
 	.bpm-value {
+		display: inline-block;
 		font-family: var(--font-mono);
 		font-size: 1rem;
 		color: var(--color-text);
 		margin-right: 0.75rem;
+	}
+
+	/* One small lift per beat at the displayed rate. Off for reduced motion. */
+	.bpm-value {
+		animation: beat var(--beat, 1s) ease-out infinite;
+	}
+
+	@keyframes beat {
+		0% {
+			transform: scale(1);
+		}
+		12% {
+			transform: scale(1.06);
+		}
+		30% {
+			transform: scale(1);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.bpm-value {
+			animation: none;
+		}
 	}
 
 	.bpm-note {
