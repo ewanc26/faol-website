@@ -74,8 +74,8 @@
 
 <div class="post-list">
 	{#each grouped as [year, posts]}
-		<section class="year-group">
-			<h2 class="year-label">{year}</h2>
+		<section class="year-group" aria-labelledby={`year-${year}`}>
+			<h2 class="year-label" id={`year-${year}`}>{year}</h2>
 			<ul class="year-posts">
 				{#each posts as post (post.path)}
 					<li class="reveal">

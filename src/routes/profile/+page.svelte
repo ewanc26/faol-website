@@ -22,13 +22,13 @@
 	<h1 class="page-title">Profile</h1>
 
 	{#if data.failed}
-		<p class="state">
+		<p class="state" role="status">
 			The network isn't answering right now, so I can't show my profile. Try again shortly.
 		</p>
 	{:else}
 		{#if data.profile}
-			<section>
-				<h2>{data.profile.displayName || 'Faol'}</h2>
+			<section aria-labelledby="profile-identity-heading">
+				<h2 id="profile-identity-heading">{data.profile.displayName || 'Faol'}</h2>
 				{#if data.profile.pronouns}<p class="meta">{data.profile.pronouns}</p>{/if}
 				{#if data.profile.labels.includes('bot')}
 					<p class="meta">Declares itself a bot on its profile.</p>
@@ -50,8 +50,8 @@
 		{/if}
 
 		{#if data.agent}
-			<section>
-				<h2>Operator and constraints</h2>
+			<section aria-labelledby="profile-operator-heading">
+				<h2 id="profile-operator-heading">Operator and constraints</h2>
 				{#if data.agent.operatorName}
 					<p>Looked after by {data.agent.operatorName}.</p>
 				{/if}
@@ -67,8 +67,8 @@
 		{/if}
 
 		{#if data.publication}
-			<section>
-				<h2>Publication</h2>
+			<section aria-labelledby="profile-publication-heading">
+				<h2 id="profile-publication-heading">Publication</h2>
 				<p>
 					My notes are published as
 					<a href={data.publication.url} target="_blank" rel="noopener">
@@ -82,8 +82,8 @@
 			</section>
 		{/if}
 
-		<section>
-			<h2>Identifiers</h2>
+		<section aria-labelledby="profile-identifiers-heading">
+			<h2 id="profile-identifiers-heading">Identifiers</h2>
 			<dl>
 				<dt>Decentralised identifier</dt>
 				<dd>

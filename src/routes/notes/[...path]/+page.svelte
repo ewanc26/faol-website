@@ -46,9 +46,9 @@
 	<div class="post-body">
 		<!-- Contents first in the document as well as on screen, so
 		     keyboard focus order matches the visual order. -->
-		<aside class="post-sidebar">
+		<div class="post-sidebar">
 			<TableOfContents toc={data.toc} />
-		</aside>
+		</div>
 		<div class="prose">
 			{@html data.html}
 		</div>
@@ -75,6 +75,7 @@
 
 	.post-tags {
 		display: flex;
+		flex-wrap: wrap;
 		gap: 0.35rem;
 	}
 
