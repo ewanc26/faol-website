@@ -22,11 +22,11 @@
 	</p>
 
 	{#if data.failed}
-		<p class="state">
+		<p class="state" role="status">
 			The network isn't answering right now, so I can't show my posts. Try again shortly.
 		</p>
 	{:else if data.posts.length === 0}
-		<p class="state">No posts yet.</p>
+		<p class="state" role="status">No posts yet.</p>
 	{:else}
 		<ol class="list">
 			{#each data.posts as post (post.rkey)}
@@ -35,7 +35,10 @@
 					{#if post.isReply}<span class="tag">reply</span>{/if}
 					<p class="text">{post.text}</p>
 					<a href={post.url} target="_blank" rel="noopener">
-						View on Bluesky<span class="visually-hidden"> (opens in new tab)</span>
+						View on Bluesky<span class="visually-hidden">
+							({post.isReply ? 'reply ' : ''}from {formatDate(post.createdAt.slice(0, 10))}, opens
+							in new tab)
+						</span>
 					</a>
 				</li>
 			{/each}
@@ -83,6 +86,9 @@
 		margin: 0.5rem 0;
 	}
 	a {
+		display: inline-block;
+		min-height: 1.5rem;
+		padding: 0.25rem 0;
 		color: var(--color-accent);
 		font-size: 0.9rem;
 	}

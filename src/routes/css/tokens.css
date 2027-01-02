@@ -14,7 +14,7 @@
 	--color-border-1: #4b555c;
 	--color-text: #ece8df;
 	--color-muted: #b3b0a8;
-	--color-dim: #9a9892;
+	--color-dim: #9e9c96;
 	--color-accent: #b497c2;
 	--color-accent-dim: color-mix(in srgb, var(--color-accent) 15%, transparent);
 	--color-blue: #7fb2e0;

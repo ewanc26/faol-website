@@ -210,17 +210,17 @@
 		{#if current.feelings.length}
 			<h3 class="section-label feelings-label">Feelings</h3>
 			<ul class="feelings">
-				{#each current.feelings as feeling (feeling.name)}
+				{#each current.feelings as feeling, index (feeling.name)}
 					<li>
-						<span id={`feeling-${feeling.name}`}>{feeling.name}</span>
+						<span id={`feeling-${index}`}>{feeling.name}</span>
 						<div
 							class="feel-track"
 							role="meter"
-							aria-labelledby={`feeling-${feeling.name}`}
-							aria-valuemin="0"
-							aria-valuemax="1"
+							aria-labelledby={`feeling-${index}`}
+							aria-valuemin={0}
+							aria-valuemax={1}
 							aria-valuenow={feeling.level}
-							aria-valuetext={feeling.level.toFixed(2)}
+							aria-valuetext={`${feeling.name} ${feeling.level.toFixed(2)} on a scale from 0 to 1`}
 						>
 							<span class="feel-fill" style="width: {feeling.level * 100}%"></span>
 						</div>
@@ -461,7 +461,7 @@
 		top: 0;
 		bottom: 0;
 		width: 1px;
-		background: var(--color-border-1);
+		background: var(--color-dim);
 	}
 
 	.bar-fill {
@@ -567,7 +567,7 @@
 	}
 
 	.chart-zero {
-		stroke: var(--color-border-1);
+		stroke: var(--color-dim);
 		stroke-width: 0.3;
 	}
 
@@ -734,15 +734,6 @@
 		padding: 0.1em 0.35em;
 		color: var(--color-muted);
 		overflow-wrap: anywhere;
-	}
-
-	.visually-hidden {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip: rect(0 0 0 0);
-		white-space: nowrap;
 	}
 
 	@media (max-width: 640px) {
