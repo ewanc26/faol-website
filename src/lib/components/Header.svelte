@@ -91,10 +91,13 @@
 		text-decoration: none;
 	}
 
+	/* Active uses the same single gradient line as hover. A separate
+	   text-decoration underline doubled up with the hover line, which
+	   sticks after a tap on touch screens. */
 	.nav-link.active {
 		color: var(--color-accent);
-		text-decoration: underline;
-		text-underline-offset: 4px;
+		background-size: 100% 1px;
+		text-decoration: none;
 	}
 
 	@media (max-width: 640px) {
